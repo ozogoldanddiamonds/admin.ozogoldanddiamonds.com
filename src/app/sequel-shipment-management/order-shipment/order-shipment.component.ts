@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -9,7 +8,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-order-shipment',
   templateUrl: './order-shipment.component.html',
-  styleUrls: ['./order-shipment.component.css']
+  styleUrls: ['./order-shipment.component.css'],
 })
 export class OrderShipmentComponent implements OnInit {
   podLoading = false;
@@ -33,24 +32,21 @@ export class OrderShipmentComponent implements OnInit {
     private route: ActivatedRoute,
     private orderService: OrderService,
     private fb: FormBuilder,
-    private alertService: AlertService
-  ) { }
+    private alertService: AlertService,
+  ) {}
 
   ngOnInit(): void {
-
     this.orderId = this.route.snapshot.paramMap.get('id') || '';
-    this.isCreatingNewShipment = this.route.snapshot.queryParamMap.get('newShipment') === 'true';
+    this.isCreatingNewShipment =
+      this.route.snapshot.queryParamMap.get('newShipment') === 'true';
 
     this.shipmentForm = this.fb.group({
-      boxes: this.fb.array([
-        this.createBox()
-      ])
+      boxes: this.fb.array([this.createBox()]),
     });
 
     if (this.orderId) {
       this.loadOrder();
     }
-
   }
 
   // ==========================================
@@ -58,15 +54,11 @@ export class OrderShipmentComponent implements OnInit {
   // ==========================================
 
   loadOrder(): void {
-
     this.loading = true;
 
     this.orderService.getOrderById(this.orderId).subscribe({
-
       next: (res: any) => {
-
         if (res.success) {
-
           this.order = res.data;
 
           const bookingStatus = this.order?.sequelShipment?.bookingStatus;
@@ -87,26 +79,20 @@ export class OrderShipmentComponent implements OnInit {
           if (bookingStatus === 'CANCELLED' && this.isCreatingNewShipment) {
             this.shipmentForm.setControl(
               'boxes',
-              this.fb.array([this.createBox()])
+              this.fb.array([this.createBox()]),
             );
           }
-
         }
 
         this.loading = false;
-
       },
 
       error: (err) => {
-
         console.error('Order fetch error:', err);
 
         this.loading = false;
-
-      }
-
+      },
     });
-
   }
 
   // ==========================================
@@ -118,18 +104,14 @@ export class OrderShipmentComponent implements OnInit {
   }
 
   createBox(): FormGroup {
-
     return this.fb.group({
-
       boxNumber: ['', Validators.required],
       lockNumber: ['', Validators.required],
       length: ['', [Validators.required, Validators.min(1)]],
       breadth: ['', [Validators.required, Validators.min(1)]],
       height: ['', [Validators.required, Validators.min(1)]],
-      grossWeight: ['', [Validators.required, Validators.min(1)]]
-
+      grossWeight: ['', [Validators.required, Validators.min(1)]],
     });
-
   }
 
   addBox(): void {
@@ -137,11 +119,9 @@ export class OrderShipmentComponent implements OnInit {
   }
 
   removeBox(index: number): void {
-
     if (this.boxes.length > 1) {
       this.boxes.removeAt(index);
     }
-
   }
 
   // ==========================================
@@ -149,7 +129,6 @@ export class OrderShipmentComponent implements OnInit {
   // ==========================================
 
   savePackageDetails(): void {
-
     const bookingStatus = this.order?.sequelShipment?.bookingStatus;
 
     if (
@@ -159,63 +138,46 @@ export class OrderShipmentComponent implements OnInit {
       Swal.fire(
         'Not Allowed',
         'Open this order using Create New Shipment before entering new package details.',
-        'warning'
+        'warning',
       );
       return;
     }
 
     if (this.shipmentForm.invalid) {
-
       this.shipmentForm.markAllAsTouched();
       return;
-
     }
 
     const boxes = this.shipmentForm.value.boxes;
 
-    this.orderService
-      .saveShipmentPackages(this.orderId, boxes)
-      .subscribe({
-
-        next: (res: any) => {
-
-          if (res.success) {
-
-            if (!this.order) {
-              this.order = {};
-            }
-
-            this.order.sequelShipment = {
-              ...this.order.sequelShipment,
-              ...res.data
-            };
-
-            Swal.fire(
-              'Saved',
-              'Package details saved successfully.',
-              'success'
-            );
-
-            this.loadOrder();
-
+    this.orderService.saveShipmentPackages(this.orderId, boxes).subscribe({
+      next: (res: any) => {
+        if (res.success) {
+          if (!this.order) {
+            this.order = {};
           }
 
-        },
+          this.order.sequelShipment = {
+            ...this.order.sequelShipment,
+            ...res.data,
+          };
 
-        error: (err) => {
+          Swal.fire('Saved', 'Package details saved successfully.', 'success');
 
-          console.error('Package save error:', err);
-
-          Swal.fire(
-            'Error',
-            err.error?.message || 'Failed to save package details.',
-            'error'
-          );
-
+          this.loadOrder();
         }
+      },
 
-      });
+      error: (err) => {
+        console.error('Package save error:', err);
 
+        Swal.fire(
+          'Error',
+          err.error?.message || 'Failed to save package details.',
+          'error',
+        );
+      },
+    });
   }
 
   // ==========================================
@@ -223,12 +185,9 @@ export class OrderShipmentComponent implements OnInit {
   // ==========================================
 
   bookShipment(): void {
-
     if (!this.order) {
-
       Swal.fire('Error', 'Order details not available.', 'error');
       return;
-
     }
 
     if (
@@ -236,27 +195,23 @@ export class OrderShipmentComponent implements OnInit {
       this.order.paymentMethod !== 'ONLINE' ||
       this.order.paymentStatus !== 'Paid'
     ) {
-
       Swal.fire(
         'Shipment Not Allowed',
         'Only paid online orders are eligible for shipment.',
-        'warning'
+        'warning',
       );
 
       return;
-
     }
 
     if (!this.order.sequelShipment?.packages?.length) {
-
       Swal.fire(
         'Package Details Required',
         'Please save package details first.',
-        'warning'
+        'warning',
       );
 
       return;
-
     }
 
     const bookingStatus = this.order.sequelShipment?.bookingStatus;
@@ -267,30 +222,25 @@ export class OrderShipmentComponent implements OnInit {
       bookingStatus === 'FAILED' ||
       (bookingStatus === 'CANCELLED' && !this.isCreatingNewShipment)
     ) {
-
       Swal.fire(
         'Booking Not Allowed',
         bookingStatus === 'CANCELLED'
           ? 'Use Create New Shipment to start a fresh booking.'
           : 'Shipment is already booked or requires verification.',
-        'warning'
+        'warning',
       );
 
       return;
-
     }
 
     Swal.fire({
-
       title: 'Book Shipment?',
       text: 'Are you sure you want to book this shipment?',
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'Yes, Book Shipment',
-      cancelButtonText: 'Cancel'
-
-    }).then(result => {
-
+      cancelButtonText: 'Cancel',
+    }).then((result) => {
       if (!result.isConfirmed) {
         return;
       }
@@ -298,29 +248,23 @@ export class OrderShipmentComponent implements OnInit {
       this.loading = true;
 
       this.orderService.bookSequelShipment(this.orderId).subscribe({
-
         next: (res: any) => {
-
           this.loading = false;
 
           if (res.success) {
-
             this.isCreatingNewShipment = false;
 
             Swal.fire(
               'Shipment Booked',
               'New shipment booked successfully.',
-              'success'
+              'success',
             );
 
             this.loadOrder();
-
           }
-
         },
 
         error: (err) => {
-
           this.loading = false;
 
           console.error('Shipment Booking Error:', err);
@@ -328,15 +272,11 @@ export class OrderShipmentComponent implements OnInit {
           Swal.fire(
             'Booking Failed',
             err.error?.message || 'Shipment booking failed.',
-            'error'
+            'error',
           );
-
-        }
-
+        },
       });
-
     });
-
   }
 
   // ==========================================
@@ -344,7 +284,6 @@ export class OrderShipmentComponent implements OnInit {
   // ==========================================
 
   canCancelShipment(): boolean {
-
     const shipment = this.order?.sequelShipment;
 
     if (
@@ -364,11 +303,10 @@ export class OrderShipmentComponent implements OnInit {
       'SLINDEST',
       'SDELASN',
       'SDELVD',
-      'SCANCELLED'
+      'SCANCELLED',
     ];
 
     return !pickedUpOrLaterStatuses.includes(status);
-
   }
 
   // ==========================================
@@ -376,25 +314,21 @@ export class OrderShipmentComponent implements OnInit {
   // ==========================================
 
   cancelShipment(): void {
-
     if (this.cancelLoading) {
       return;
     }
 
     if (!this.canCancelShipment()) {
-
       Swal.fire(
         'Cancellation Not Available',
         'This shipment is not eligible for cancellation. It may already have been picked up, delivered or cancelled.',
-        'warning'
+        'warning',
       );
 
       return;
-
     }
 
     Swal.fire({
-
       title: 'Cancel Shipment',
 
       text: `Docket Number: ${this.order.sequelShipment.docketNumber}`,
@@ -406,7 +340,7 @@ export class OrderShipmentComponent implements OnInit {
       inputPlaceholder: 'Enter reason for shipment cancellation',
 
       inputAttributes: {
-        'aria-label': 'Cancellation reason'
+        'aria-label': 'Cancellation reason',
       },
 
       showCancelButton: true,
@@ -418,7 +352,6 @@ export class OrderShipmentComponent implements OnInit {
       confirmButtonColor: '#dc3545',
 
       inputValidator: (value) => {
-
         if (!value || !value.trim()) {
           return 'Please enter a cancellation reason.';
         }
@@ -428,11 +361,8 @@ export class OrderShipmentComponent implements OnInit {
         }
 
         return null;
-
-      }
-
-    }).then(result => {
-
+      },
+    }).then((result) => {
       if (!result.isConfirmed || !result.value) {
         return;
       }
@@ -440,7 +370,6 @@ export class OrderShipmentComponent implements OnInit {
       const cancelReason = result.value.trim();
 
       Swal.fire({
-
         title: 'Confirm Cancellation?',
 
         html: `
@@ -460,84 +389,110 @@ export class OrderShipmentComponent implements OnInit {
 
         cancelButtonText: 'Go Back',
 
-        confirmButtonColor: '#dc3545'
-
-      }).then(confirmResult => {
-
+        confirmButtonColor: '#dc3545',
+      }).then((confirmResult) => {
         if (!confirmResult.isConfirmed) {
           return;
         }
 
         this.cancelLoading = true;
 
-        this.orderService.cancelSequelShipment(
-          this.orderId,
-          cancelReason
-        ).subscribe({
+        this.orderService
+          .cancelSequelShipment(this.orderId, cancelReason)
+          .subscribe({
+            next: (res: any) => {
+              this.cancelLoading = false;
 
-          next: (res: any) => {
+              if (res.success) {
+                // Update local shipment status
+                this.order.sequelShipment.bookingStatus = 'CANCELLED';
 
-            this.cancelLoading = false;
+                this.order.sequelShipment.shipmentStatus = 'SCANCELLED';
 
-            if (res.success) {
+                this.order.sequelShipment.cancelReason = cancelReason;
 
-              // Update local shipment status
-              this.order.sequelShipment.bookingStatus = 'CANCELLED';
+                Swal.fire(
+                  'Shipment Cancelled',
+                  res.message || 'Sequel247 shipment cancelled successfully.',
+                  'success',
+                );
 
-              this.order.sequelShipment.shipmentStatus = 'SCANCELLED';
+                // Reload latest database record
+                this.loadOrder();
+              } else {
+                Swal.fire(
+                  'Cancellation Failed',
+                  res.message || 'Unable to cancel shipment.',
+                  'error',
+                );
+              }
+            },
 
-              this.order.sequelShipment.cancelReason = cancelReason;
+            error: (err) => {
+              this.cancelLoading = false;
 
-              Swal.fire(
-                'Shipment Cancelled',
-                res.message || 'Sequel247 shipment cancelled successfully.',
-                'success'
-              );
-
-              // Reload latest database record
-              this.loadOrder();
-
-            } else {
+              console.error('Shipment Cancellation Error:', err);
 
               Swal.fire(
                 'Cancellation Failed',
-                res.message || 'Unable to cancel shipment.',
-                'error'
+                err.error?.message ||
+                  'Shipment cancellation could not be confirmed. Verify the docket status with Sequel247 before retrying.',
+                'error',
               );
-
-            }
-
-          },
-
-          error: (err) => {
-
-            this.cancelLoading = false;
-
-            console.error('Shipment Cancellation Error:', err);
-
-            Swal.fire(
-              'Cancellation Failed',
-              err.error?.message ||
-              'Shipment cancellation could not be confirmed. Verify the docket status with Sequel247 before retrying.',
-              'error'
-            );
-
-          }
-
-        });
-
+            },
+          });
       });
-
     });
-
   }
 
   // ==========================================
   // SINGLE SHIPMENT TRACKING
   // ==========================================
 
-  getShipmentTracking(): void {
+  // getShipmentTracking(): void {
+  //   if (
+  //     !this.order?._id ||
+  //     this.order?.sequelShipment?.bookingStatus !== 'BOOKED'
+  //   ) {
+  //     return;
+  //   }
 
+  //   this.trackingLoading = true;
+
+  //   this.orderService.getSequelShipmentTracking(this.order._id).subscribe({
+  //     next: (res: any) => {
+  //       console.log('Tracking API Response:', res);
+
+  //       if (res.success && res.data) {
+  //         this.trackingData = res.data;
+
+  //         this.order.sequelShipment.shipmentStatus = res.data.shipmentStatus;
+
+  //         this.order.sequelShipment.trackingHistory = res.data.tracking || [];
+
+  //         this.order.sequelShipment.lastTrackedAt = res.data.lastTrackedAt;
+  //       }
+
+  //       this.trackingChecked = true;
+  //       this.trackingLoading = false;
+  //     },
+
+  //     error: (err) => {
+  //       console.error('Tracking API Error:', err);
+
+  //       this.trackingChecked = true;
+  //       this.trackingLoading = false;
+
+  //       Swal.fire(
+  //         'Tracking Error',
+  //         err.error?.message || 'Unable to fetch shipment tracking.',
+  //         'error',
+  //       );
+  //     },
+  //   });
+  // }
+
+  getShipmentTracking(): void {
     if (
       !this.order?._id ||
       this.order?.sequelShipment?.bookingStatus !== 'BOOKED'
@@ -547,55 +502,48 @@ export class OrderShipmentComponent implements OnInit {
 
     this.trackingLoading = true;
 
-    this.orderService
-      .getSequelShipmentTracking(this.order._id)
-      .subscribe({
+    this.orderService.getSequelShipmentTracking(this.order._id).subscribe({
+      next: (res: any) => {
+        console.log('Tracking API Response:', res);
 
-        next: (res: any) => {
+        if (res.success && res.data) {
+          const shipmentDetails = res.data.shipmentDetails || {};
 
-          console.log('Tracking API Response:', res);
+          // Flatten API response to match existing HTML bindings
+          this.trackingData = {
+            ...shipmentDetails,
+            orderNumber: res.data.orderDetails?.orderNumber,
+            tracking: res.data.tracking || [],
+          };
 
-          if (res.success && res.data) {
-
-            this.trackingData = res.data;
-
-            this.order.sequelShipment.shipmentStatus =
-              res.data.shipmentStatus;
-
-            this.order.sequelShipment.trackingHistory =
-              res.data.tracking || [];
-
-            this.order.sequelShipment.lastTrackedAt =
-              res.data.lastTrackedAt;
-
-          }
-
-          this.trackingChecked = true;
-          this.trackingLoading = false;
-
-        },
-
-        error: (err) => {
-
-          console.error('Tracking API Error:', err);
-
-          this.trackingChecked = true;
-          this.trackingLoading = false;
-
-          Swal.fire(
-            'Tracking Error',
-            err.error?.message || 'Unable to fetch shipment tracking.',
-            'error'
-          );
-
+          // Update current order shipment details
+          this.order.sequelShipment = {
+            ...this.order.sequelShipment,
+            ...shipmentDetails,
+            trackingHistory: res.data.tracking || [],
+          };
         }
 
-      });
+        this.trackingChecked = true;
+        this.trackingLoading = false;
+      },
 
+      error: (err) => {
+        console.error('Tracking API Error:', err);
+
+        this.trackingChecked = true;
+        this.trackingLoading = false;
+
+        Swal.fire(
+          'Tracking Error',
+          err.error?.message || 'Unable to fetch shipment tracking.',
+          'error',
+        );
+      },
+    });
   }
 
   downloadPOD(): void {
-
     if (this.podLoading) {
       return;
     }
@@ -607,13 +555,10 @@ export class OrderShipmentComponent implements OnInit {
 
     const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
 
-    if (
-      !dateRegex.test(this.podFromDate) ||
-      !dateRegex.test(this.podToDate)
-    ) {
+    if (!dateRegex.test(this.podFromDate) || !dateRegex.test(this.podToDate)) {
       this.alertService.warning(
         'Please select valid From Date and To Date.',
-        'Date Required'
+        'Date Required',
       );
       return;
     }
@@ -621,7 +566,7 @@ export class OrderShipmentComponent implements OnInit {
     if (this.podFromDate > this.podToDate) {
       this.alertService.warning(
         'From Date cannot be greater than To Date.',
-        'Invalid Date Range'
+        'Invalid Date Range',
       );
       return;
     }
@@ -634,7 +579,7 @@ export class OrderShipmentComponent implements OnInit {
     ) {
       this.alertService.warning(
         'No valid booked shipment found.',
-        'POD Not Available'
+        'POD Not Available',
       );
       return;
     }
@@ -644,7 +589,7 @@ export class OrderShipmentComponent implements OnInit {
     this.orderService
       .downloadOrderPOD(this.orderId, {
         fromDate: this.podFromDate,
-        toDate: this.podToDate
+        toDate: this.podToDate,
       })
       .subscribe({
         next: (res: any) => {
@@ -662,12 +607,12 @@ export class OrderShipmentComponent implements OnInit {
 
             this.alertService.success(
               'POD link generated successfully.',
-              'POD Ready'
+              'POD Ready',
             );
           } else {
             this.alertService.warning(
               res?.message || 'POD is not available.',
-              'POD Not Available'
+              'POD Not Available',
             );
           }
         },
@@ -676,11 +621,11 @@ export class OrderShipmentComponent implements OnInit {
 
           this.alertService.error(
             err?.error?.message || 'Unable to download POD.',
-            'POD Download Failed'
+            'POD Download Failed',
           );
 
           console.error('POD Download Error:', err);
-        }
+        },
       });
   }
 }
