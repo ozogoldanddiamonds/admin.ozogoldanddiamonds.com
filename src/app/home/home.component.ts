@@ -1,206 +1,325 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+} from '@angular/core';
 import Chart from 'chart.js/auto';
 import { OrderService } from '../Services/order.service';
 import { Router } from '@angular/router';
+import { UserService } from '../Services/user.service';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css']
+  styleUrls: ['./home.component.css'],
 })
-export class HomeComponent implements AfterViewInit {
-  ordersCount: number = 0;
+export class HomeComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('barChart') barChartRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('donutChart') donutChartRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('lineChart') lineChartRef!: ElementRef<HTMLCanvasElement>;
+
+  barChart?: Chart;
+  donutChart?: Chart;
+  lineChart?: Chart;
+
+  loading = true;
+  errorMessage = '';
+
+  dashboard: any = null;
+
+  totalRevenue = 0;
+  totalOrders = 0;
+  onlineOrders = 0;
   branchOrdersCount = 0;
   subBranchOrders = 0;
+  totalCustomers = 0;
+  totalSuppliers = 0;
+  activeSchemes = 0;
 
+  recentOrders: any[] = [];
 
   constructor(
-
-    private orderService: OrderService,
+    private userService: UserService,
     private router: Router,
-
-
-  ) { }
-
-  @ViewChild('barChart') barChartRef!: ElementRef;
-  @ViewChild('lineChart') lineChartRef!: ElementRef;
-  @ViewChild('donutChart') donutChartRef!: ElementRef;
+  ) {}
 
   ngAfterViewInit(): void {
-    setTimeout(() => {
-      this.loadCharts();
-    }, 100);
+    this.getDashboard();
   }
-  getSubBranchOrders() {
 
-    const subBranchId = localStorage.getItem("adminId");
+  getDashboard(): void {
+    this.loading = true;
+    this.errorMessage = '';
 
-    console.log("Sub Branch ID:", subBranchId);
-
-    this.orderService.getSubBranchOrders(subBranchId!).subscribe({
+    this.userService.getAdminDashboard().subscribe({
       next: (res: any) => {
-        console.log(res);
-        this.subBranchOrders = res.count;
-      },
-      error: (err: any) => {
-        console.log(err);
-      }
-    });
+        if (!res?.success || !res?.data) {
+          this.errorMessage = 'Dashboard data not available';
+          this.loading = false;
+          return;
+        }
 
+        const data = res.data;
+
+        this.dashboard = data;
+
+        this.totalRevenue = data.sales?.totalRevenue || 0;
+        this.totalOrders = data.orders?.total || 0;
+        this.totalCustomers = data.users?.total || 0;
+        this.totalSuppliers = data.suppliers?.total || 0;
+        this.activeSchemes = data.schemes?.active || 0;
+
+        const sources = data.orders?.bySource || [];
+
+        this.onlineOrders = this.getSourceCount(sources, 'ONLINE');
+        this.branchOrdersCount = this.getSourceCount(sources, 'BRANCH');
+        this.subBranchOrders = this.getSourceCount(sources, 'SUB_BRANCH');
+
+        this.recentOrders = data.recentOrders || [];
+
+        // First show dashboard and let Angular render canvas elements
+        this.loading = false;
+
+        // Wait until Angular updates the DOM
+        setTimeout(() => {
+          this.loadCharts(data);
+        }, 100);
+      },
+
+      error: (err: any) => {
+        console.error('Dashboard API Error:', err);
+
+        this.errorMessage =
+          err?.error?.message || 'Unable to load dashboard data';
+
+        this.loading = false;
+      },
+    });
   }
 
-  getBranchOrders() {
+  private getSourceCount(sources: any[], source: string): number {
+    const result = sources.find((item: any) => item._id === source);
+    return result?.count || 0;
+  }
 
-
-    const branchId = localStorage.getItem("adminId");
-
-    if (!branchId) {
-      console.log("Branch ID not found");
+  loadCharts(data: any): void {
+    if (
+      !this.barChartRef?.nativeElement ||
+      !this.donutChartRef?.nativeElement ||
+      !this.lineChartRef?.nativeElement
+    ) {
+      console.error('Chart canvas not found. Check ViewChild references.');
       return;
     }
 
+    this.destroyCharts();
 
-    this.orderService.getBranchOrders(branchId).subscribe({
+    // 1. MONTHLY SALES BAR CHART
+    const monthlyData = data.sales?.monthlyChart || [];
 
-      next: (res: any) => {
+    const monthNames = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
 
-        console.log(res);
+    const salesLabels = monthlyData.map(
+      (item: any) => `${monthNames[item._id.month - 1]} ${item._id.year}`,
+    );
 
-        this.branchOrdersCount = res.count;
+    const salesValues = monthlyData.map((item: any) => item.totalSales || 0);
 
-      },
+    const salesCtx = this.barChartRef.nativeElement.getContext('2d');
 
-      error: (err: any) => {
+    if (salesCtx) {
+      const gradient = salesCtx.createLinearGradient(0, 0, 0, 280);
+      gradient.addColorStop(0, '#78151b');
+      gradient.addColorStop(1, '#e5a1a1');
 
-        console.log(err);
-
-      }
-
-    });
-
-  }
-  getOrders() {
-
-    this.orderService.getAllOrders().subscribe({
-
-      next: (res: any) => {
-
-        console.log(res);
-
-        this.ordersCount = res.count;
-
-      },
-
-      error: (err) => {
-
-        console.log(err);
-
-      }
-
-    });
-
-  }
-  ngOnInit(): void {
-
-    this.getOrders();
-    this.getBranchOrders();
-
-    this.getSubBranchOrders();
-
-  }
-
-  loadCharts() {
-
-    const commonOptions = {
-      responsive: true,
-      maintainAspectRatio: false
-    };
-
-    // 🔥 BAR CHART (Gradient)
-    const ctxBar = this.barChartRef.nativeElement.getContext('2d');
-    const gradientBar = ctxBar.createLinearGradient(0, 0, 0, 300);
-    gradientBar.addColorStop(0, '#11161b');
-    gradientBar.addColorStop(1, '#78151b');
-
-    new Chart(this.barChartRef.nativeElement, {
-      type: 'bar',
-      data: {
-        labels: ['05', '06', '07', '08', '09', '10'],
-        datasets: [{
-          data: [30, 35, 32, 28, 20, 15],
-          backgroundColor: gradientBar,
-          borderRadius: 6
-        }]
-      },
-      options: {
-        ...commonOptions,
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { ticks: { color: '#fff' }, grid: { color: '#5a1a1a' } },
-          y: { ticks: { color: '#fff' }, grid: { color: '#e27b7b' } }
-        }
-      }
-    });
-
-    // 🔥 LINE CHART
-    const ctxLine = this.lineChartRef.nativeElement.getContext('2d');
-    const gradientLine = ctxLine.createLinearGradient(0, 0, 0, 300);
-    gradientLine.addColorStop(0, 'rgba(40, 8, 8, 0.5)');
-    gradientLine.addColorStop(1, 'rgba(255,50,0,0)');
-
-    new Chart(this.lineChartRef.nativeElement, {
-      type: 'line',
-      data: {
-        labels: ['05', '06', '07', '08', '09', '10'],
-        datasets: [
-          {
-            label: 'Running',
-            data: [20, 25, 23, 18, 10, 5],
-            borderColor: '#20262d',
-            backgroundColor: gradientLine,
-            fill: true,
-            borderWidth: 3,
-            tension: 0.4,
-            pointBackgroundColor: '#fff'
-          },
-          {
-            label: 'Waiting',
-            data: [10, 12, 11, 9, 6, 3],
-            borderColor: '#20262d',
-            borderWidth: 2,
-            tension: 0.4
-          }
-        ]
-      },
-      options: {
-        ...commonOptions,
-        plugins: {
-          legend: { labels: { color: '#fff' } }
+      this.barChart = new Chart(salesCtx, {
+        type: 'bar',
+        data: {
+          labels: salesLabels,
+          datasets: [
+            {
+              label: 'Revenue',
+              data: salesValues,
+              backgroundColor: gradient,
+              borderRadius: 7,
+              maxBarThickness: 55,
+            },
+          ],
         },
-        scales: {
-          x: { ticks: { color: '#fff' }, grid: { color: '#5a1a1a' } },
-          y: { ticks: { color: '#fff' }, grid: { color: '#5a1a1a' } }
-        }
-      }
-    });
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (context: any) =>
+                  'Revenue: ₹' + context.parsed.y.toLocaleString('en-IN'),
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+            },
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: (value: any) =>
+                  '₹' + Number(value).toLocaleString('en-IN'),
+              },
+            },
+          },
+        },
+      });
+    }
 
-    // 🔥 DONUT CHART
-    new Chart(this.donutChartRef.nativeElement, {
-      type: 'doughnut',
-      data: {
-        labels: ['Desktop', 'Mobile'],
-        datasets: [{
-          data: [40, 60],
-          backgroundColor: ['#11161b', '#78151b'],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        ...commonOptions,
-        plugins: {
-          legend: { labels: { color: '#fff' } }
-        }
-      }
-    });
+    // 2. ORDER STATUS DOUGHNUT CHART
+    const statusData = data.orders?.byStatus || [];
+
+    const statusLabels = statusData.map((item: any) => item._id);
+    const statusValues = statusData.map((item: any) => item.count);
+
+    const donutCtx = this.donutChartRef.nativeElement.getContext('2d');
+
+    if (donutCtx) {
+      this.donutChart = new Chart(donutCtx, {
+        type: 'doughnut',
+        data: {
+          labels: statusLabels,
+          datasets: [
+            {
+              data: statusValues,
+              backgroundColor: [
+                '#78151b',
+                '#d6a34a',
+                '#34495e',
+                '#27ae60',
+                '#8e44ad',
+                '#e67e22',
+                '#95a5a6',
+              ],
+              borderWidth: 0,
+              hoverOffset: 8,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '70%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+            },
+          },
+        },
+      });
+    }
+
+    // 3. ORDER SOURCE BAR CHART
+    const sourceData = data.orders?.bySource || [];
+
+    const sourceLabels = sourceData.map((item: any) =>
+      String(item._id).replace('_', ' '),
+    );
+
+    const sourceValues = sourceData.map((item: any) => item.count);
+
+    const sourceCtx = this.lineChartRef.nativeElement.getContext('2d');
+
+    if (sourceCtx) {
+      this.lineChart = new Chart(sourceCtx, {
+        type: 'bar',
+        data: {
+          labels: sourceLabels,
+          datasets: [
+            {
+              label: 'Orders',
+              data: sourceValues,
+              backgroundColor: '#78151b',
+              borderRadius: 7,
+              maxBarThickness: 55,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { precision: 0 },
+            },
+          },
+        },
+      });
+    }
+  }
+
+  destroyCharts(): void {
+    this.barChart?.destroy();
+    this.donutChart?.destroy();
+    this.lineChart?.destroy();
+
+    this.barChart = undefined;
+    this.donutChart = undefined;
+    this.lineChart = undefined;
+  }
+
+  ngOnDestroy(): void {
+    this.destroyCharts();
+  }
+
+  refreshDashboard(): void {
+    this.destroyCharts();
+    this.getDashboard();
+  }
+
+  totalRevenuew() {
+    this.router.navigate(['/']);
+  }
+
+  totalCustomersList() {
+    this.router.navigate(['/admin/user']);
+  }
+  totalOnlineOrders() {
+    this.router.navigate(['admin/order-list']);
+  }
+
+  totalBranchOrders() {
+    this.router.navigate(['/admin/main-branch-orders']);
+  }
+
+  totalSubBranchesOrders() {
+    this.router.navigate(['/admin/sub-branches-orders']);
+  }
+
+  totalSuppliersList() {
+    this.router.navigate(['/admin/supplier-list']);
+  }
+  totalActiveSchemes() {
+    this.router.navigate(['/admin/scheme-list']);
   }
 }

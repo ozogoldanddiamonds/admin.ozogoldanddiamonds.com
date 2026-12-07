@@ -1,919 +1,328 @@
-/* =========================================================
-   OZO ADMIN DASHBOARD
-   PREMIUM RED + GOLD THEME
-========================================================= */
-
 .dashboard-container {
-  width: 100%;
-  min-height: 100%;
   padding: 24px;
-
-  background:
-    radial-gradient(circle at 10% 0%,
-      rgba(212, 175, 55, 0.07),
-      transparent 25%),
-    radial-gradient(circle at 100% 100%,
-      rgba(100, 1, 1, 0.045),
-      transparent 28%),
-    #f7f7f8;
-
-  box-sizing: border-box;
+  background: #f6f7f9;
+  min-height: 100vh;
 }
 
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
 
-/* =========================================================
-   TOP STATS GRID
-========================================================= */
+.dashboard-heading h2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #20242a;
+  margin-bottom: 5px;
+}
+
+.dashboard-heading p,
+.card-header p {
+  color: #89909a;
+  font-size: 13px;
+  margin: 0;
+}
+
+.refresh-btn {
+  border: 1px solid #78151b;
+  background: #78151b;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 17px;
+  font-size: 13px;
+}
 
 .stats-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
+  margin-bottom: 20px;
+}
+.stats-card,
+.mini-stat-card {
+  cursor: pointer;
+}
 
+.stats-card,
+.mini-stat-card,
+.dashboard-card {
+  background: #fff;
+  border-radius: 13px;
+  padding: 21px;
+  border: 1px solid #eceef1;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.035);
+}
+
+.stats-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-top p,
+.mini-stat-card p {
+  color: #777f89;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.stats-top h2 {
+  color: #242830;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.stats-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #f8e9ea;
+  color: #78151b;
+  font-size: 19px;
+}
+
+.stats-bottom {
+  margin-top: 20px;
+  color: #9299a2;
+  font-size: 12px;
+}
+
+.secondary-stats {
   margin-bottom: 22px;
 }
 
-
-/* =========================================================
-   STATS CARD
-========================================================= */
-
-.stats-card {
-  position: relative;
-
-  min-height: 155px;
-
-  padding: 22px;
-
-  overflow: hidden;
-
-  background: rgba(255, 255, 255, 0.88);
-
-  border: 1px solid rgba(0, 0, 0, 0.055);
-
-  border-radius: 18px;
-
-  box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.055);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-
-  box-sizing: border-box;
-}
-
-
-/* =========================================================
-   GLASS SHINE
-========================================================= */
-
-.stats-card::before {
-  content: "";
-
-  position: absolute;
-
-  top: -100%;
-  left: -100%;
-
-  width: 45%;
-  height: 300%;
-
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(255, 255, 255, 0.25),
-      rgba(255, 255, 255, 0.65),
-      rgba(255, 255, 255, 0.15),
-      transparent);
-
-  transform: rotate(25deg);
-
-  pointer-events: none;
-
-  opacity: 0;
-}
-
-
-/* Shine on hover */
-
-.stats-card:hover::before {
-  opacity: 1;
-
-  animation:
-    dashboardCardShine 0.8s ease-out;
-}
-
-
-@keyframes dashboardCardShine {
-
-  0% {
-    left: -100%;
-  }
-
-  100% {
-    left: 140%;
-  }
-}
-
-
-/* =========================================================
-   HOVER
-========================================================= */
-
-.stats-card:hover {
-  transform: translateY(-5px);
-
-  box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.09);
-
-  border-color:
-    rgba(212, 175, 55, 0.25);
-}
-
-
-/* =========================================================
-   STATS TOP
-========================================================= */
-
-.stats-top {
-  position: relative;
-
-  z-index: 2;
-
+.mini-stat-card {
   display: flex;
-
-  align-items: flex-start;
-
-  justify-content: space-between;
-
+  align-items: center;
   gap: 15px;
 }
 
-
-/* =========================================================
-   STATS TITLE
-========================================================= */
-
-.stats-top p {
-  margin: 0 0 8px;
-
-  color: #777;
-
-  font-size: 13px;
-
-  font-weight: 600;
-
-  letter-spacing: 0.2px;
+.mini-stat-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #f8e9ea;
+  color: #78151b;
 }
 
-
-/* =========================================================
-   STATS NUMBER
-========================================================= */
-
-.stats-top h2 {
-  margin: 0;
-
-  color: #252525;
-
-  font-size: 28px;
-
-  line-height: 1;
-
-  font-weight: 800;
-
-  letter-spacing: -0.5px;
-}
-
-
-/* =========================================================
-   STATS ICON
-========================================================= */
-
-.stats-icon {
-  width: 48px;
-  height: 48px;
-
-  min-width: 48px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 14px;
-
-  font-size: 18px;
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-
-.stats-card:hover .stats-icon {
-  transform:
-    rotate(-5deg) scale(1.08);
-}
-
-
-/* Individual colors */
-
-.stats-card.revenue .stats-icon {
-  background:
-    rgba(212, 175, 55, 0.13);
-
-  color:
-    #b28a16;
-}
-
-
-.stats-card.orders .stats-icon {
-  background:
-    rgba(100, 1, 1, 0.09);
-
-  color:
-    var(--red-color);
-}
-
-
-.stats-card.customers .stats-icon {
-  background:
-    rgba(80, 80, 80, 0.08);
-
-  color:
-    #555;
-}
-
-
-.stats-card.products .stats-icon {
-  background:
-    rgba(212, 175, 55, 0.13);
-
-  color:
-    #9c7410;
-}
-
-
-/* =========================================================
-   LEFT COLOR ACCENT
-========================================================= */
-
-.stats-card::after {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  top: 22px;
-
-  width: 4px;
-  height: 55px;
-
-  border-radius:
-    0 5px 5px 0;
-
-  background:
-    var(--red-color);
-}
-
-
-.stats-card.revenue::after,
-.stats-card.products::after {
-  background:
-    linear-gradient(180deg,
-      #d4af37,
-      #9d7917);
-}
-
-
-.stats-card.customers::after {
-  background:
-    #777;
-}
-
-
-/* =========================================================
-   STATS BOTTOM
-========================================================= */
-
-.stats-bottom {
-  position: relative;
-
-  z-index: 2;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 9px;
-
-  margin-top: 25px;
-}
-
-
-.stats-bottom span {
-  display: inline-flex;
-
-  align-items: center;
-
-  gap: 4px;
-
-  font-size: 11px;
-
+.mini-stat-card h3 {
+  font-size: 22px;
   font-weight: 700;
+  margin: 0;
 }
-
-
-.stats-bottom small {
-  color: #999;
-
-  font-size: 10px;
-
-  white-space: nowrap;
-}
-
-
-/* Positive */
-
-.stats-bottom .success {
-  color: #218838;
-}
-
-
-/* Negative */
-
-.stats-bottom .danger {
-  color: #c62828;
-}
-
-
-/* =========================================================
-   DASHBOARD GRID
-========================================================= */
 
 .dashboard-grid {
   display: grid;
-
-  grid-template-columns:
-    minmax(0, 1.7fr) minmax(300px, 1fr);
-
+  grid-template-columns: 1.5fr 1fr;
   gap: 20px;
 }
 
-
-/* =========================================================
-   DASHBOARD CARD
-========================================================= */
-
 .dashboard-card {
-  position: relative;
-
+  min-width: 0;
   min-height: 330px;
-
-  padding: 22px;
-
-  overflow: hidden;
-
-  background:
-    rgba(255, 255, 255, 0.94);
-
-  border:
-    1px solid rgba(0, 0, 0, 0.055);
-
-  border-radius: 20px;
-
-  box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.055);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
 }
 
-
-.dashboard-card:hover {
-  transform: translateY(-3px);
-
-  box-shadow:
-    0 14px 35px rgba(0, 0, 0, 0.08);
+.large-card {
+  grid-column: span 1;
 }
-
-
-/* =========================================================
-   CARD TOP GOLD LINE
-========================================================= */
-
-.dashboard-card::before {
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-  left: 28px;
-
-  width: 55px;
-  height: 3px;
-
-  border-radius:
-    0 0 8px 8px;
-
-  background:
-    linear-gradient(90deg,
-      var(--red-color),
-      #d4af37);
-}
-
-
-/* =========================================================
-   CARD HEADER
-========================================================= */
 
 .card-header {
-  position: relative;
-
-  z-index: 2;
-
   display: flex;
-
-  align-items: flex-start;
-
   justify-content: space-between;
-
-  gap: 15px;
-
-  margin-bottom: 20px;
+  align-items: center;
+  margin-bottom: 24px;
 }
-
 
 .card-header h4 {
-  margin: 0;
-
-  color: #292929;
-
-  font-size: 17px;
-
-  font-weight: 750;
-}
-
-
-.card-header p {
-  margin: 5px 0 0;
-
-  color: #999;
-
-  font-size: 11px;
-
-  font-weight: 500;
-}
-
-
-/* =========================================================
-   VIEW REPORT BUTTON
-========================================================= */
-
-.card-header button {
-  padding: 8px 14px;
-
-  border:
-    1px solid rgba(100, 1, 1, 0.15);
-
-  border-radius: 9px;
-
-  background:
-    rgba(100, 1, 1, 0.045);
-
-  color:
-    var(--red-color);
-
-  font-size: 11px;
-
+  font-size: 16px;
   font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    all 0.25s ease;
+  color: #252a31;
+  margin-bottom: 6px;
 }
 
-
-.card-header button:hover {
-  background:
-    var(--red-color);
-
-  color:
-    #fff;
-
-  transform:
-    translateY(-1px);
-
-  box-shadow:
-    0 6px 15px rgba(100, 1, 1, 0.18);
+.chart-total {
+  color: #78151b;
+  font-weight: 700;
+  font-size: 15px;
 }
 
-
-/* =========================================================
-   CANVAS
-========================================================= */
-
-.dashboard-card canvas {
-  width: 100% !important;
-
-  max-width: 100%;
-
-  display: block;
+.chart-container {
+  height: 245px;
+  width: 100%;
+  position: relative;
 }
-
-
-/* Sales chart */
-
-.large-card canvas {
-  height: 270px !important;
-}
-
-
-/* Donut chart */
-
-.dashboard-card canvas:not(.large-card canvas) {
-  max-height: 250px;
-}
-
-
-/* =========================================================
-   RECENT ORDERS
-========================================================= */
 
 .order-list {
   display: flex;
-
   flex-direction: column;
-
-  gap: 4px;
-
-  margin-top: 5px;
 }
-
-
-/* =========================================================
-   ORDER ITEM
-========================================================= */
 
 .order-item {
-  position: relative;
-
   display: flex;
-
-  align-items: center;
-
   justify-content: space-between;
-
-  gap: 15px;
-
-  padding: 14px 4px;
-
-  border-bottom:
-    1px solid #f0f0f0;
-
-  transition:
-    padding 0.25s ease,
-    background 0.25s ease;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f1f3;
 }
 
-
-.order-item:last-child {
-  border-bottom: none;
-}
-
-
-.order-item:hover {
-  padding-left: 8px;
-  padding-right: 8px;
-
-  background:
-    linear-gradient(90deg,
-      rgba(212, 175, 55, 0.06),
-      transparent);
-
-  border-radius: 8px;
-}
-
-
-/* =========================================================
-   ORDER NUMBER
-========================================================= */
-
-.order-item h6 {
-  margin: 0 0 4px;
-
-  color:
-    #333;
-
+.order-info h6 {
   font-size: 13px;
-
   font-weight: 700;
+  margin-bottom: 5px;
+  color: #252a31;
 }
 
+.order-info p {
+  margin: 0 0 4px;
+  color: #737b85;
+  font-size: 12px;
+}
 
-.order-item p {
-  margin: 0;
-
-  color:
-    #999;
-
+.order-info small {
+  color: #a0a5ad;
   font-size: 11px;
 }
 
+.order-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
 
-/* =========================================================
-   ORDER STATUS
-========================================================= */
+.order-meta strong {
+  font-size: 13px;
+  color: #252a31;
+}
 
-.order-item>span {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  min-width: 75px;
-
-  padding: 6px 10px;
-
-  border-radius: 20px;
-
+.order-status {
   font-size: 10px;
-
-  font-weight: 700;
-
-  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f1f2f4;
+  color: #555;
+  text-transform: capitalize;
 }
 
-
-/* Pending */
-
-.pending {
-  color: #a36a00;
-
-  background:
-    rgba(212, 175, 55, 0.13);
-
-  border:
-    1px solid rgba(212, 175, 55, 0.18);
+.order-status.delivered,
+.order-status.completed {
+  background: #e5f6ec;
+  color: #198754;
 }
 
-
-/* Delivered */
-
-.success-status {
-  color: #16803c;
-
-  background:
-    rgba(22, 128, 60, 0.09);
-
-  border:
-    1px solid rgba(22, 128, 60, 0.12);
+.order-status.pending {
+  background: #fff3d9;
+  color: #a66b00;
 }
 
-
-/* Processing */
-
-.processing {
-  color:
-    var(--red-color);
-
-  background:
-    rgba(100, 1, 1, 0.08);
-
-  border:
-    1px solid rgba(100, 1, 1, 0.12);
+.order-status.confirmed,
+.order-status.processing {
+  background: #e8efff;
+  color: #315bb5;
 }
 
-
-/* =========================================================
-   CARD LOAD ANIMATION
-========================================================= */
-
-.stats-card,
-.dashboard-card {
-  animation:
-    dashboardFadeUp 0.55s ease both;
+.order-status.cancelled,
+.order-status.refunded {
+  background: #fde8e8;
+  color: #c0392b;
 }
 
-
-.stats-card:nth-child(1) {
-  animation-delay: 0.05s;
+.empty-orders {
+  text-align: center;
+  padding: 35px 10px;
+  color: #9299a2;
 }
 
-.stats-card:nth-child(2) {
-  animation-delay: 0.10s;
+.empty-orders i {
+  font-size: 30px;
+  margin-bottom: 12px;
 }
 
-.stats-card:nth-child(3) {
-  animation-delay: 0.15s;
+.dashboard-loading {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #777;
 }
 
-.stats-card:nth-child(4) {
-  animation-delay: 0.20s;
-}
-
-
-.dashboard-card:nth-child(1) {
-  animation-delay: 0.15s;
-}
-
-.dashboard-card:nth-child(2) {
-  animation-delay: 0.20s;
-}
-
-.dashboard-card:nth-child(3) {
-  animation-delay: 0.25s;
-}
-
-.dashboard-card:nth-child(4) {
-  animation-delay: 0.30s;
-}
-
-
-@keyframes dashboardFadeUp {
-
-  from {
-    opacity: 0;
-
-    transform:
-      translateY(15px);
-  }
-
-  to {
-    opacity: 1;
-
-    transform:
-      translateY(0);
-  }
-
-}
-
-
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media (max-width: 1200px) {
-
+@media (max-width: 1100px) {
   .stats-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .dashboard-grid {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr 1fr;
   }
-
-  .large-card {
-    min-height: 350px;
-  }
-
 }
 
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 768px) {
-
+@media (max-width: 767px) {
   .dashboard-container {
-    padding: 15px;
+    padding: 14px;
   }
 
+  .dashboard-heading h2 {
+    font-size: 20px;
+  }
 
   .stats-grid {
-    grid-template-columns:
-      1fr;
-
-    gap: 14px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
-
-  .stats-card {
-    min-height: 140px;
-
-    padding: 19px;
+  .stats-card,
+  .mini-stat-card {
+    padding: 14px;
   }
-
 
   .stats-top h2 {
-    font-size: 25px;
+    font-size: 19px;
   }
 
-
-  .stats-bottom {
-    margin-top: 20px;
-  }
-
-
-  .dashboard-grid {
-    gap: 15px;
-  }
-
-
-  .dashboard-card {
-    min-height: 300px;
-
-    padding: 18px;
-
-    border-radius: 16px;
-  }
-
-
-  .card-header h4 {
+  .stats-icon {
+    width: 37px;
+    height: 37px;
     font-size: 15px;
   }
 
-
-  .card-header p {
-    font-size: 10px;
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
-
-
-  .card-header button {
-    padding: 7px 10px;
-
-    font-size: 10px;
-  }
-
-
-  .large-card canvas {
-    height: 230px !important;
-  }
-
-}
-
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 480px) {
-
-  .dashboard-container {
-    padding: 12px;
-  }
-
-
-  .stats-card {
-    padding: 17px;
-  }
-
-
-  .stats-icon {
-    width: 43px;
-    height: 43px;
-
-    min-width: 43px;
-  }
-
-
-  .stats-top h2 {
-    font-size: 23px;
-  }
-
-
-  .stats-bottom {
-    flex-wrap: wrap;
-
-    gap: 5px;
-  }
-
 
   .dashboard-card {
     padding: 16px;
   }
 
-
-  .card-header {
-    align-items: center;
+  .chart-container {
+    height: 220px;
   }
+}
 
-
-  .card-header button {
-    display: none;
+@media (max-width: 400px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
   }
+}
 
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
 
-  .order-item {
-    padding: 12px 2px;
-  }
-
-
-  .order-item>span {
-    min-width: 65px;
-
-    padding: 5px 8px;
-  }
-
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
