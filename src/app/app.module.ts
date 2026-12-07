@@ -127,6 +127,8 @@ import { OrderShipmentComponent } from './sequel-shipment-management/order-shipm
 import { authInterceptor } from './auth_guard/auth.interceptor';
 import { MainBranchOrdersComponent } from './main-branch-orders/main-branch-orders.component';
 import { SubBranchesOrdersComponent } from './sub-branches-orders/sub-branches-orders.component';
+import { SupplierPurchaseReturnComponent } from './supplier-purchase-return/supplier-purchase-return.component';
+import { MakerProductionReturnComponent } from './maker-production-return/maker-production-return.component';
 
 
 @NgModule({
@@ -236,7 +238,9 @@ import { SubBranchesOrdersComponent } from './sub-branches-orders/sub-branches-o
     MetaViewDetailsComponent,
     OrderShipmentComponent,
     MainBranchOrdersComponent,
-    SubBranchesOrdersComponent
+    SubBranchesOrdersComponent,
+    SupplierPurchaseReturnComponent,
+    MakerProductionReturnComponent
 
 
 

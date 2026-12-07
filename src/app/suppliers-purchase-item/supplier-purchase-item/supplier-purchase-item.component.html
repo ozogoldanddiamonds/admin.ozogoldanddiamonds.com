@@ -26,7 +26,7 @@
       <input
         matInput
         (keyup)="applyFilter($event)"
-        placeholder="Search supplier, invoice or product"
+        placeholder="Search supplier or product"
       />
     </mat-form-field>
   </div>
@@ -63,7 +63,7 @@
                  INVOICE NUMBER
             ========================= -->
 
-      <ng-container matColumnDef="invoiceNumber">
+      <!-- <ng-container matColumnDef="invoiceNumber">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>
           Invoice Number
         </th>
@@ -71,7 +71,7 @@
         <td mat-cell *matCellDef="let element">
           {{ element.purchase?.invoiceNumber || "-" }}
         </td>
-      </ng-container>
+      </ng-container> -->
 
       <!-- =========================
                  PRODUCT
@@ -213,6 +213,45 @@
         </td>
       </ng-container>
 
+      <!-- RETURN STATUS -->
+      <ng-container matColumnDef="returnStatus">
+        <th mat-header-cell *matHeaderCellDef>Return Status</th>
+
+        <td mat-cell *matCellDef="let element">
+          <div class="return-summary">
+            <span
+              class="return-badge"
+              [ngClass]="{
+                'returned-badge': (element.returnedQuantity || 0) > 0,
+                'no-return-badge': !(element.returnedQuantity || 0),
+              }"
+            >
+              {{
+                (element.returnedQuantity || 0) > 0 ? "Returned" : "No Return"
+              }}
+            </span>
+
+            <!-- <small>
+              Returned: {{ element.returnedQuantity || 0 }} /
+              {{ element.quantity }}
+            </small>
+
+            <small> Available: {{ element.availableQuantity || 0 }} </small> -->
+
+            <button
+              *ngIf="element.returns?.length"
+              mat-stroked-button
+              color="primary"
+              class="view-returns-btn"
+              (click)="viewReturnDetails(element)"
+            >
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              View Returns ({{ element.returns.length }})
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
       <!-- =========================
                  STATUS
             ========================= -->
@@ -239,7 +278,19 @@
         <td mat-cell *matCellDef="let element">
           <div class="action-buttons">
             <!-- View -->
-
+            <!-- Return -->
+            <button
+              mat-icon-button
+              class="return-btn"
+              matTooltip="Return Items"
+              [disabled]="
+                element.purchase?.status !== 'RECEIVED' ||
+                (element.availableQuantity || 0) <= 0
+              "
+              (click)="returnSupplierPurchaseItem(element)"
+            >
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
             <button
               mat-icon-button
               class="view-btn"
@@ -279,5 +330,107 @@
 
     <mat-paginator [pageSizeOptions]="[5, 10, 20, 50]" showFirstLastButtons>
     </mat-paginator>
+  </div>
+</div>
+
+<div class="return-modal-overlay" *ngIf="showReturnDetails">
+  <div class="return-modal">
+    <div class="return-modal-header">
+      <div>
+        <h3>Supplier Return History</h3>
+        <p>{{ selectedPurchaseItem?.product?.name }}</p>
+      </div>
+
+      <button mat-icon-button (click)="closeReturnDetails()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <div class="return-info-grid">
+      <div>
+        <label>Supplier</label>
+        <strong>
+          {{ selectedPurchaseItem?.purchase?.supplier?.name || "-" }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Invoice Number</label>
+        <strong>
+          {{ selectedPurchaseItem?.purchase?.invoiceNumber || "-" }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Purchased Quantity</label>
+        <strong>{{ selectedPurchaseItem?.quantity }}</strong>
+      </div>
+
+      <div>
+        <label>Returned Quantity</label>
+        <strong class="returned-text">
+          {{ selectedPurchaseItem?.returnedQuantity || 0 }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Available Quantity</label>
+        <strong>
+          {{ selectedPurchaseItem?.availableQuantity || 0 }}
+        </strong>
+      </div>
+    </div>
+
+    <h4 class="history-title">Return Transactions</h4>
+
+    <div class="return-table-wrapper">
+      <table class="return-history-table">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Return Date</th>
+            <th>Quantity</th>
+            <th>Reason</th>
+            <th>Return Amount</th>
+            <th>Notes</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of selectedPurchaseItem?.returns; let i = index">
+            <td>{{ i + 1 }}</td>
+
+            <td>{{ item.returnedAt | date: "dd-MM-yyyy hh:mm a" }}</td>
+
+            <td>{{ item.quantity }}</td>
+
+            <td>
+              <span class="reason-badge">
+                {{ item.reason }}
+              </span>
+            </td>
+
+            <td>₹ {{ item.returnAmount || 0 | number: "1.2-2" }}</td>
+
+            <td>{{ item.notes || "-" }}</td>
+
+            <td>
+              <span class="active-badge">
+                {{ item.status }}
+              </span>
+            </td>
+          </tr>
+
+          <tr *ngIf="!selectedPurchaseItem?.returns?.length">
+            <td colspan="7" class="no-records">No return records found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="return-modal-footer">
+      <button mat-stroked-button (click)="closeReturnDetails()">Close</button>
+    </div>
   </div>
 </div>

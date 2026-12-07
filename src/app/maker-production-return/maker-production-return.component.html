@@ -1,0 +1,298 @@
+<div class="return-page">
+  <!-- PAGE HEADER -->
+
+  <div class="page-header">
+    <div>
+      <h2>Maker Production Return</h2>
+      <p>Record items returned by the goldsmith</p>
+    </div>
+
+    <button type="button" class="back-btn" (click)="goBack()">
+      <i class="fa fa-arrow-left"></i>
+      Back
+    </button>
+  </div>
+
+  <!-- LOADING -->
+
+  <div class="loading-container" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading production details...</p>
+  </div>
+
+  <!-- ERROR -->
+
+  <div
+    class="error-container"
+    *ngIf="!loading && errorMessage && !productionItem"
+  >
+    <i class="fa fa-exclamation-circle"></i>
+    <p>{{ errorMessage }}</p>
+
+    <button type="button" (click)="goBack()">Go Back</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+
+  <div class="return-content" *ngIf="!loading && productionItem">
+    <!-- PRODUCTION INFORMATION -->
+
+    <div class="info-card">
+      <div class="card-heading">
+        <div class="heading-icon production-icon">
+          <i class="fa fa-file-invoice"></i>
+        </div>
+
+        <div>
+          <h3>Production Information</h3>
+          <p>Goldsmith production details</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Production Number</label>
+          <strong>
+            {{ productionItem.production?.productionNumber || "-" }}
+          </strong>
+        </div>
+
+        <div class="info-item">
+          <label>Goldsmith Name</label>
+          <strong>
+            {{ productionItem.production?.maker?.name || "-" }}
+          </strong>
+        </div>
+
+        <div class="info-item">
+          <label>Goldsmith Phone</label>
+          <strong>
+            {{ productionItem.production?.maker?.phone || "-" }}
+          </strong>
+        </div>
+
+        <div class="info-item">
+          <label>Production Status</label>
+          <span class="status-badge">
+            {{ productionItem.production?.status || "-" }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT INFORMATION -->
+
+    <div class="info-card">
+      <div class="card-heading">
+        <div class="heading-icon product-icon">
+          <i class="fa fa-gem"></i>
+        </div>
+
+        <div>
+          <h3>Product Information</h3>
+          <p>Item and quantity details</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Product Name</label>
+          <strong>
+            {{
+              productionItem.product?.productName ||
+                productionItem.product?.name ||
+                "-"
+            }}
+          </strong>
+        </div>
+
+        <div class="info-item">
+          <label>Product Code</label>
+          <strong>
+            {{
+              productionItem.product?.productCode ||
+                productionItem.product?.code ||
+                "-"
+            }}
+          </strong>
+        </div>
+
+        <div class="info-item">
+          <label>Variant</label>
+          <strong>{{ getVariantLabel() }}</strong>
+        </div>
+
+        <div class="info-item">
+          <label>Quantity Given</label>
+          <strong>{{ productionItem.quantityGiven || 0 }}</strong>
+        </div>
+
+        <div class="info-item">
+          <label>Quantity Received</label>
+          <strong>{{ productionItem.quantityReceived || 0 }}</strong>
+        </div>
+
+        <div class="info-item">
+          <label>Previously Returned</label>
+          <strong class="returned-value">
+            {{ returnedQuantity }}
+          </strong>
+        </div>
+      </div>
+
+      <!-- QUANTITY SUMMARY -->
+
+      <div class="quantity-summary">
+        <div class="summary-item">
+          <span>Pending Quantity</span>
+          <strong>{{ pendingQuantity }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Already Returned</span>
+          <strong class="returned-value">{{ returnedQuantity }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Available for Return</span>
+          <strong class="available-value">{{ pendingQuantity }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETURN FORM -->
+
+    <div class="info-card form-card">
+      <div class="card-heading">
+        <div class="heading-icon return-icon">
+          <i class="fa fa-rotate-left"></i>
+        </div>
+
+        <div>
+          <h3>Return Details</h3>
+          <p>Enter the quantity and reason for return</p>
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage && productionItem">
+        <i class="fa fa-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <div class="no-pending" *ngIf="pendingQuantity <= 0">
+        <i class="fa fa-info-circle"></i>
+        No pending quantity available for return.
+      </div>
+
+      <form
+        [formGroup]="returnForm"
+        (ngSubmit)="submitReturn()"
+        *ngIf="pendingQuantity > 0"
+      >
+        <div class="form-grid">
+          <!-- RETURN QUANTITY -->
+
+          <div class="form-group">
+            <label> Return Quantity <span class="required">*</span> </label>
+
+            <input
+              type="number"
+              formControlName="quantity"
+              min="1"
+              [max]="pendingQuantity"
+              placeholder="Enter return quantity"
+            />
+
+            <small class="field-hint">
+              Maximum return quantity: {{ pendingQuantity }}
+            </small>
+
+            <small
+              class="validation-error"
+              *ngIf="
+                f['quantity'].touched && f['quantity'].hasError('required')
+              "
+            >
+              Return quantity is required.
+            </small>
+
+            <small
+              class="validation-error"
+              *ngIf="f['quantity'].touched && f['quantity'].hasError('min')"
+            >
+              Minimum return quantity is 1.
+            </small>
+
+            <small
+              class="validation-error"
+              *ngIf="f['quantity'].touched && f['quantity'].hasError('max')"
+            >
+              Return quantity cannot exceed pending quantity.
+            </small>
+          </div>
+
+          <!-- RETURN REASON -->
+
+          <div class="form-group">
+            <label> Return Reason <span class="required">*</span> </label>
+
+            <select formControlName="reason">
+              <option value="" disabled>Select return reason</option>
+              <option value="DEFECTIVE">Defective Item</option>
+              <option value="DAMAGED">Damaged Item</option>
+              <option value="WRONG_VARIANT">Wrong Variant</option>
+              <option value="QUALITY_ISSUE">Quality Issue</option>
+              <option value="WORKMANSHIP_ISSUE">Workmanship Issue</option>
+              <option value="OTHER">Other</option>
+            </select>
+
+            <small
+              class="validation-error"
+              *ngIf="f['reason'].touched && f['reason'].hasError('required')"
+            >
+              Please select a return reason.
+            </small>
+          </div>
+
+          <!-- NOTES -->
+
+          <div class="form-group full-width">
+            <label>Notes</label>
+
+            <textarea
+              formControlName="notes"
+              rows="4"
+              placeholder="Enter additional return details..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- FORM ACTIONS -->
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="goBack()"
+            [disabled]="submitting"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="submitting || returnForm.invalid"
+          >
+            <i
+              class="fa"
+              [ngClass]="submitting ? 'fa-spinner fa-spin' : 'fa-check'"
+            ></i>
+
+            {{ submitting ? "Processing..." : "Submit Return" }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

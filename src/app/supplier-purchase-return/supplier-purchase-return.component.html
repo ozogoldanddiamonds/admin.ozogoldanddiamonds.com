@@ -1,0 +1,239 @@
+<div class="return-container">
+  <!-- HEADER -->
+  <div class="return-header">
+    <div>
+      <h2>Supplier Purchase Return</h2>
+      <p>Return defective or incorrect supplier items</p>
+    </div>
+
+    <button type="button" class="back-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-section" *ngIf="loading">
+    <div class="spinner-border text-danger"></div>
+    <p>Loading purchase details...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <ng-container *ngIf="!loading && purchaseItem">
+    <!-- PURCHASE DETAILS -->
+    <div class="return-card">
+      <div class="section-title">
+        <h4>Purchase Information</h4>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <label>Supplier Name</label>
+          <strong>
+            {{ purchaseItem.purchase?.supplier?.name || "-" }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Invoice Number</label>
+          <strong>
+            {{ purchaseItem.purchase?.invoiceNumber || "-" }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Purchase Date</label>
+          <strong>
+            {{ purchaseItem.purchase?.purchaseDate | date: "dd-MM-yyyy" }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Purchase Status</label>
+          <strong class="status-badge">
+            {{ purchaseItem.purchase?.status || "-" }}
+          </strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="return-card">
+      <div class="section-title">
+        <h4>Product Information</h4>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <label>Product</label>
+          <strong>
+            {{ purchaseItem.product?.name || "-" }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Variant</label>
+          <strong>{{ getVariantLabel() }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Purchased Quantity</label>
+          <strong>{{ purchaseItem.quantity }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Already Returned</label>
+          <strong class="returned-value">
+            {{ returnedQuantity }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Available Quantity</label>
+          <strong class="available-value">
+            {{ availableQuantity }}
+          </strong>
+        </div>
+
+        <div class="detail-item">
+          <label>Purchase Price</label>
+          <strong>
+            {{
+              purchaseItem.purchasePrice | currency: "INR" : "symbol" : "1.2-2"
+            }}
+          </strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETURN FORM -->
+    <div class="return-card">
+      <div class="section-title">
+        <h4>Return Details</h4>
+      </div>
+
+      <form [formGroup]="returnForm" (ngSubmit)="submitReturn()">
+        <div class="form-grid">
+          <!-- RETURN QUANTITY -->
+          <div class="form-group">
+            <label>Return Quantity <span>*</span></label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="quantity"
+              min="1"
+              [max]="availableQuantity"
+              placeholder="Enter return quantity"
+            />
+
+            <small
+              class="text-danger"
+              *ngIf="
+                returnForm.get('quantity')?.touched &&
+                returnForm.get('quantity')?.hasError('required')
+              "
+            >
+              Return quantity is required
+            </small>
+
+            <small
+              class="text-danger"
+              *ngIf="
+                returnForm.get('quantity')?.touched &&
+                (returnForm.get('quantity')?.hasError('min') ||
+                  returnForm.get('quantity')?.hasError('max'))
+              "
+            >
+              Enter a quantity between 1 and {{ availableQuantity }}
+            </small>
+          </div>
+
+          <!-- REASON -->
+          <div class="form-group">
+            <label>Return Reason <span>*</span></label>
+
+            <select class="form-control" formControlName="reason">
+              <option value="">Select return reason</option>
+              <option value="DEFECTIVE">Defective Items</option>
+              <option value="DAMAGED">Damaged Items</option>
+              <option value="WRONG_VARIANT">Wrong Variant</option>
+              <option value="QUALITY_ISSUE">Quality Issue</option>
+              <option value="OTHER">Other</option>
+            </select>
+
+            <small
+              class="text-danger"
+              *ngIf="
+                returnForm.get('reason')?.touched &&
+                returnForm.get('reason')?.hasError('required')
+              "
+            >
+              Please select return reason
+            </small>
+          </div>
+
+          <!-- NOTES -->
+          <div class="form-group full-width">
+            <label>Return Notes</label>
+
+            <textarea
+              class="form-control"
+              rows="4"
+              formControlName="notes"
+              placeholder="Enter return description..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- RETURN SUMMARY -->
+        <div class="return-summary">
+          <div>
+            <span>Return Quantity</span>
+            <strong>{{ returnForm.get("quantity")?.value || 0 }}</strong>
+          </div>
+
+          <div>
+            <span>Estimated Return Value</span>
+            <strong>
+              {{
+                (purchaseItem.purchasePrice || 0) *
+                  (returnForm.get("quantity")?.value || 0)
+                  | currency: "INR" : "symbol" : "1.2-2"
+              }}
+            </strong>
+          </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" (click)="goBack()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="
+              returnForm.invalid || submitting || availableQuantity <= 0
+            "
+          >
+            <span
+              *ngIf="submitting"
+              class="spinner-border spinner-border-sm me-2"
+            >
+            </span>
+
+            <i *ngIf="!submitting" class="fa-solid fa-rotate-left me-2"> </i>
+
+            {{ submitting ? "Processing..." : "Submit Return" }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </ng-container>
+</div>

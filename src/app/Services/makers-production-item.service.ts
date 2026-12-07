@@ -4,155 +4,95 @@ import { Observable } from 'rxjs';
 import { environment } from '../environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MakersProductionItemService {
   // ==========================================
   // API URL
   // ==========================================
 
-  private apiUrl =
-    environment.apiUrl;
+  private apiUrl = environment.apiUrl;
 
-
-  constructor(
-    private http: HttpClient
-  ) { }
-
+  constructor(private http: HttpClient) {}
 
   // ==========================================
   // CREATE
   // ==========================================
 
-  createMakerProductionItem(
-    data: any
-  ): Observable<any> {
-
+  createMakerProductionItem(data: any): Observable<any> {
     return this.http.post(
-
       `${this.apiUrl}/create-maker-production-item`,
 
-      data
-
+      data,
     );
-
   }
-
 
   // ==========================================
   // GET ALL
   // ==========================================
 
   getAllMakerProductionItems(): Observable<any> {
-
-    return this.http.get(
-
-      `${this.apiUrl}/get-all-maker-production-items`
-
-    );
-
+    return this.http.get(`${this.apiUrl}/get-all-maker-production-items`);
   }
-
 
   // ==========================================
   // GET BY PRODUCTION
   // ==========================================
 
-  getProductionItems(
-    productionId: string
-  ): Observable<any> {
-
-    return this.http.get(
-
-      `${this.apiUrl}/get-production-items/${productionId}`
-
-    );
-
+  getProductionItems(productionId: string): Observable<any> {
+    return this.http.get(`${this.apiUrl}/get-production-items/${productionId}`);
   }
   // ==========================================
   // GET MAKER PRODUCTION ITEM BY ID
   // ==========================================
 
-  getMakerProductionItemById(
-    id: string
-  ): Observable<any> {
-
-    return this.http.get(
-
-      `${this.apiUrl}/get-maker-production-item/${id}`
-
-    );
-
+  getMakerProductionItemById(id: string): Observable<any> {
+    return this.http.get(`${this.apiUrl}/get-maker-production-item/${id}`);
   }
 
   // ==========================================
   // GET BY PRODUCT
   // ==========================================
 
-  getProductProductionItems(
-    productId: string
-  ): Observable<any> {
-
+  getProductProductionItems(productId: string): Observable<any> {
     return this.http.get(
-
-      `${this.apiUrl}/get-product-production-items/${productId}`
-
+      `${this.apiUrl}/get-product-production-items/${productId}`,
     );
-
   }
-
 
   // ==========================================
   // GET BY VARIANT
   // ==========================================
 
-  getVariantProductionItems(
-    variantId: string
-  ): Observable<any> {
-
+  getVariantProductionItems(variantId: string): Observable<any> {
     return this.http.get(
-
-      `${this.apiUrl}/get-variant-production-items/${variantId}`
-
+      `${this.apiUrl}/get-variant-production-items/${variantId}`,
     );
-
   }
-
 
   // ==========================================
   // UPDATE
   // ==========================================
 
-  updateMakerProductionItem(
-    id: string,
-    data: any
-  ): Observable<any> {
-
+  updateMakerProductionItem(id: string, data: any): Observable<any> {
     return this.http.put(
-
       `${this.apiUrl}/update-maker-production-item/${id}`,
 
-      data
-
+      data,
     );
-
   }
-
 
   // ==========================================
   // DELETE
   // ==========================================
 
-  deleteMakerProductionItem(
-    id: string
-  ): Observable<any> {
-
+  deleteMakerProductionItem(id: string): Observable<any> {
     return this.http.delete(
-
-      `${this.apiUrl}/delete-maker-production-item/${id}`
-
+      `${this.apiUrl}/delete-maker-production-item/${id}`,
     );
-
   }
 
+  createMakerProductionReturn(data: any) {
+    return this.http.post<any>(`${this.apiUrl}/maker-production-return`, data);
+  }
 }

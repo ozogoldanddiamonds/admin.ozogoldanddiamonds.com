@@ -159,7 +159,29 @@
           </span>
         </td>
       </ng-container>
+      <ng-container matColumnDef="returnedQuantity">
+        <th mat-header-cell *matHeaderCellDef>Returned Qty</th>
 
+        <td mat-cell *matCellDef="let element">
+          <span class="returned-quantity">
+            {{ element.returnedQuantity || 0 }}
+          </span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="returnHistory">
+        <th mat-header-cell *matHeaderCellDef>Return Details</th>
+
+        <td mat-cell *matCellDef="let element">
+          <button
+            mat-stroked-button
+            class="view-returns-btn"
+            [disabled]="(element.returnedQuantity || 0) <= 0"
+            (click)="viewReturnDetails(element)"
+          >
+            View Returns
+          </button>
+        </td>
+      </ng-container>
       <!-- ====================================== -->
       <!-- PENDING -->
       <!-- ====================================== -->
@@ -217,7 +239,15 @@
         <td mat-cell *matCellDef="let element">
           <div class="action-buttons">
             <!-- VIEW -->
-
+            <button
+              mat-icon-button
+              class="return-btn"
+              matTooltip="Return Items from Goldsmith"
+              [disabled]="getAvailableReturnQuantity(element) <= 0"
+              (click)="returnMakerProductionItem(element)"
+            >
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
             <button
               mat-icon-button
               class="view-btn"
@@ -285,5 +315,160 @@
       showFirstLastButtons
     >
     </mat-paginator>
+  </div>
+</div>
+
+<!-- MAKER RETURN HISTORY MODAL -->
+
+<div class="return-modal-overlay" *ngIf="showReturnDetails">
+  <div class="return-modal">
+    <!-- HEADER -->
+
+    <div class="return-modal-header">
+      <div>
+        <h3>Maker Return History</h3>
+
+        <p>
+          {{
+            selectedMakerProductionItem?.product?.productName ||
+              selectedMakerProductionItem?.product?.name ||
+              "-"
+          }}
+        </p>
+      </div>
+
+      <button mat-icon-button type="button" (click)="closeReturnDetails()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <!-- PRODUCTION INFORMATION -->
+
+    <div class="return-info-grid">
+      <div>
+        <label>Production Number</label>
+        <strong>
+          {{ selectedMakerProductionItem?.production?.productionNumber || "-" }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Goldsmith</label>
+        <strong>
+          {{ selectedMakerProductionItem?.production?.maker?.name || "-" }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Product</label>
+        <strong>
+          {{
+            selectedMakerProductionItem?.product?.productName ||
+              selectedMakerProductionItem?.product?.name ||
+              "-"
+          }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Quantity Given</label>
+        <strong>
+          {{ selectedMakerProductionItem?.quantityGiven || 0 }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Quantity Received</label>
+        <strong>
+          {{ selectedMakerProductionItem?.quantityReceived || 0 }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Returned Quantity</label>
+        <strong class="returned-text">
+          {{ selectedMakerProductionItem?.returnedQuantity || 0 }}
+        </strong>
+      </div>
+
+      <div>
+        <label>Available Quantity</label>
+        <strong>
+          {{ selectedMakerProductionItem?.availableQuantity || 0 }}
+        </strong>
+      </div>
+    </div>
+
+    <!-- RETURN HISTORY -->
+
+    <h4 class="history-title">Return Transactions</h4>
+
+    <div class="return-table-wrapper">
+      <table class="return-history-table">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Return Date</th>
+            <th>Quantity</th>
+            <th>Reason</th>
+            <th>Notes</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="
+              let item of selectedMakerProductionItem?.returns;
+              let i = index
+            "
+          >
+            <td>{{ i + 1 }}</td>
+
+            <td>
+              {{ item.returnedAt | date: "dd-MM-yyyy hh:mm a" }}
+            </td>
+
+            <td>
+              <strong class="returned-text">
+                {{ item.quantity || 0 }}
+              </strong>
+            </td>
+
+            <td>
+              <span class="reason-badge">
+                {{ item.reason || "-" }}
+              </span>
+            </td>
+
+            <td>{{ item.notes || "-" }}</td>
+
+            <td>
+              <span
+                class="active-badge"
+                [ngClass]="{
+                  'returned-status': item.status === 'RETURNED',
+                  'cancelled-status': item.status === 'CANCELLED',
+                }"
+              >
+                {{ item.status || "-" }}
+              </span>
+            </td>
+          </tr>
+
+          <tr *ngIf="!selectedMakerProductionItem?.returns?.length">
+            <td colspan="6" class="no-records">No return records found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="return-modal-footer">
+      <button mat-stroked-button type="button" (click)="closeReturnDetails()">
+        Close
+      </button>
+    </div>
   </div>
 </div>

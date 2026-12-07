@@ -15,7 +15,8 @@ export class SupplierPurchaseItemComponent implements OnInit {
   // =========================
   // ROLE
   // =========================
-
+  selectedPurchaseItem: any = null;
+  showReturnDetails = false;
   role: string = '';
 
   // =========================
@@ -27,7 +28,7 @@ export class SupplierPurchaseItemComponent implements OnInit {
 
     'supplier',
 
-    'invoiceNumber',
+    // 'invoiceNumber',
 
     'product',
 
@@ -48,6 +49,7 @@ export class SupplierPurchaseItemComponent implements OnInit {
     'paymentStatus',
 
     'status',
+    'returnStatus',
 
     'actions',
   ];
@@ -246,5 +248,24 @@ export class SupplierPurchaseItemComponent implements OnInit {
     );
 
     return variant?.size || '-';
+  }
+
+  returnSupplierPurchaseItem(element: any): void {
+    this.router.navigate(['/admin/supplier-purchase-return', element._id], {
+      state: { purchaseItem: element },
+    });
+  }
+
+  viewReturnDetails(element: any): void {
+    console.log('Return Details:', element.returns);
+
+    // Temporary display
+    this.selectedPurchaseItem = element;
+    this.showReturnDetails = true;
+  }
+
+  closeReturnDetails(): void {
+    this.showReturnDetails = false;
+    this.selectedPurchaseItem = null;
   }
 }

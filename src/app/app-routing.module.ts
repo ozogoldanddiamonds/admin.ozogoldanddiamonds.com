@@ -89,6 +89,8 @@ import { OrderShipmentComponent } from './sequel-shipment-management/order-shipm
 import { RoleGuard } from './auth/role.guard';
 import { MainBranchOrdersComponent } from './main-branch-orders/main-branch-orders.component';
 import { SubBranchesOrdersComponent } from './sub-branches-orders/sub-branches-orders.component';
+import { SupplierPurchaseReturnComponent } from './supplier-purchase-return/supplier-purchase-return.component';
+import { MakerProductionReturnComponent } from './maker-production-return/maker-production-return.component';
 
 const routes: Routes = [
   // First screen
@@ -217,11 +219,18 @@ const routes: Routes = [
         path: 'update-supplier-purchase-item/:purchaseId/:itemId',
         component: UpdateSupplierPurchaseItemComponent,
       },
+      {
+        path: 'supplier-purchase-return/:itemId',
+        component: SupplierPurchaseReturnComponent,
+      },
 
       { path: 'gold-smith-list', component: MakersListComponent },
       { path: 'create-gold-smith', component: CreateMakersComponent },
       { path: 'update-gold-smith/:id', component: UpadateMakersComponent },
-
+      {
+        path: 'maker-production-return/:itemId',
+        component: MakerProductionReturnComponent,
+      },
       {
         path: 'gold-smiths-production-list',
         component: MakersProductionListComponent,
