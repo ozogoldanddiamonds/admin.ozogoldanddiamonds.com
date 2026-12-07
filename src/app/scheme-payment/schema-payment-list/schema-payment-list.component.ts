@@ -127,4 +127,34 @@ export class SchemaPaymentListComponent implements OnInit, AfterViewInit {
       },
     );
   }
+
+  downloadReceipt(payment: any): void {
+    if (!payment?._id || payment.status !== 'PAID') {
+      return;
+    }
+
+    this.paymentService.downloadSchemePaymentReceipt(payment._id).subscribe({
+      next: (blob: Blob) => {
+        const fileUrl = window.URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = fileUrl;
+
+        const receiptNo = payment.receiptNo || payment._id;
+
+        link.download = `Scheme-Receipt-${receiptNo}.pdf`;
+
+        document.body.appendChild(link);
+        link.click();
+
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(fileUrl);
+      },
+
+      error: (error) => {
+        console.error('Receipt download failed:', error);
+        alert('Unable to download payment receipt. Please try again.');
+      },
+    });
+  }
 }

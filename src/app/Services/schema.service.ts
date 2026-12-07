@@ -5,28 +5,23 @@ import { Scheme } from '../models/scheme';
 import { environment } from '../environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SchemaService {
-
   private apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   // ==========================
   // Create Scheme
   // ==========================
 
   createScheme(data: Scheme): Observable<any> {
-
     return this.http.post(
-
       `${this.apiUrl}/create-scheme`,
 
-      data
-
+      data,
     );
-
   }
 
   // ==========================
@@ -34,13 +29,7 @@ export class SchemaService {
   // ==========================
 
   getAllSchemes(): Observable<any> {
-
-    return this.http.get(
-
-      `${this.apiUrl}/get-all-schemes`
-
-    );
-
+    return this.http.get(`${this.apiUrl}/get-all-schemes`);
   }
 
   // ==========================
@@ -48,13 +37,7 @@ export class SchemaService {
   // ==========================
 
   getSchemeById(id: string): Observable<any> {
-
-    return this.http.get(
-
-      `${this.apiUrl}/get-scheme/${id}`
-
-    );
-
+    return this.http.get(`${this.apiUrl}/get-scheme/${id}`);
   }
 
   // ==========================
@@ -62,36 +45,25 @@ export class SchemaService {
   // ==========================
 
   updateScheme(id: string, data: Scheme): Observable<any> {
-
     return this.http.put(
-
       `${this.apiUrl}/update-scheme/${id}`,
 
-      data
-
+      data,
     );
-
   }
 
   // ==========================
   // Update Scheme Status
   // ==========================
 
-  updateSchemeStatus(
-    id: string,
-    isActive: boolean
-  ): Observable<any> {
-
+  updateSchemeStatus(id: string, isActive: boolean): Observable<any> {
     return this.http.put(
-
       `${this.apiUrl}/update-scheme-status/${id}`,
 
       {
-        isActive
-      }
-
+        isActive,
+      },
     );
-
   }
 
   // ==========================
@@ -99,13 +71,6 @@ export class SchemaService {
   // ==========================
 
   deleteScheme(id: string): Observable<any> {
-
-    return this.http.delete(
-
-      `${this.apiUrl}/delete-scheme/${id}`
-
-    );
-
+    return this.http.delete(`${this.apiUrl}/delete-scheme/${id}`);
   }
-
 }

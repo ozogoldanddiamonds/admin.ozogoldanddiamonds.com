@@ -4,23 +4,19 @@ import { Observable } from 'rxjs';
 import { environment } from '../environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SchemePaymentService {
- private apiUrl = environment.apiUrl;
+  private apiUrl = environment.apiUrl;
 
-  constructor(
-    private http: HttpClient
-  ) { }
+  constructor(private http: HttpClient) {}
 
   // ==========================
   // Get All Payments
   // ==========================
 
-    getAllPayments(): Observable<PaymentResponse> {
-    return this.http.get<PaymentResponse>(
-      `${this.apiUrl}/get-all-payments`
-    );
+  getAllPayments(): Observable<PaymentResponse> {
+    return this.http.get<PaymentResponse>(`${this.apiUrl}/get-all-payments`);
   }
 
   // ==========================
@@ -28,12 +24,15 @@ export class SchemePaymentService {
   // ==========================
 
   getPaymentById(id: string): Observable<any> {
+    return this.http.get(`${this.apiUrl}/get-payment/${id}`);
+  }
 
+  downloadSchemePaymentReceipt(paymentId: string) {
     return this.http.get(
-
-      `${this.apiUrl}/get-payment/${id}`
-
+      `${this.apiUrl}/payments/${paymentId}/receipt/download`,
+      {
+        responseType: 'blob',
+      },
     );
-
   }
 }

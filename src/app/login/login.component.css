@@ -3,7 +3,6 @@
    PREMIUM ADMIN LOGIN
 ========================================================= */
 
-
 /* =========================================================
    PAGE
 ========================================================= */
@@ -22,22 +21,16 @@
   overflow: hidden;
 
   background:
-    radial-gradient(circle at 8% 15%,
-      rgba(212, 175, 55, 0.10),
-      transparent 28%),
-    radial-gradient(circle at 92% 85%,
-      rgba(100, 1, 1, 0.07),
-      transparent 30%),
+    radial-gradient(circle at 8% 15%, rgba(212, 175, 55, 0.1), transparent 28%),
+    radial-gradient(circle at 92% 85%, rgba(100, 1, 1, 0.07), transparent 30%),
     #f6f5f3;
 
   box-sizing: border-box;
 }
 
-
 /* Background soft light */
 
 .container-one::before {
-
   content: "";
 
   position: absolute;
@@ -50,17 +43,14 @@
 
   border-radius: 50%;
 
-  background:
-    rgba(212, 175, 55, 0.08);
+  background: rgba(212, 175, 55, 0.08);
 
   filter: blur(100px);
 
   pointer-events: none;
 }
 
-
 .container-one::after {
-
   content: "";
 
   position: absolute;
@@ -73,14 +63,12 @@
 
   border-radius: 50%;
 
-  background:
-    rgba(100, 1, 1, 0.07);
+  background: rgba(100, 1, 1, 0.07);
 
   filter: blur(100px);
 
   pointer-events: none;
 }
-
 
 /* =========================================================
    MAIN CARD
@@ -118,21 +106,18 @@
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
 
-  animation:
-    cardEntrance 0.8s cubic-bezier(.2, .8, .2, 1) both;
+  animation: cardEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   z-index: 2;
 
   box-sizing: border-box;
 }
 
-
 /* =========================================================
    CARD GLASS SHINE
 ========================================================= */
 
 .auth-card::after {
-
   content: "";
 
   position: absolute;
@@ -145,26 +130,23 @@
 
   height: 300%;
 
-  background:
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
 
-    linear-gradient(90deg,
-      transparent,
-      rgba(255, 255, 255, .12),
-      rgba(255, 255, 255, .45),
-      rgba(255, 255, 255, .10),
-      transparent);
-
-  transform:
-    rotate(25deg);
+  transform: rotate(25deg);
 
   pointer-events: none;
 
   z-index: 20;
 
-  animation:
-    cardGlassShine 7s ease-in-out infinite;
+  animation: cardGlassShine 7s ease-in-out infinite;
 }
-
 
 /* =========================================================
    LEFT PANEL
@@ -187,8 +169,7 @@
 
   padding: clamp(35px, 4vw, 60px);
 
-  background-image:
-    url("../../assets/Images/dimond2.png");
+  background-image: url("../../assets/Images/dimond2.png");
 
   background-size: cover;
 
@@ -204,28 +185,25 @@
 ========================================================= */
 
 .luxury-overlay {
-
   position: absolute;
 
   inset: 0;
 
-  background:
-
-    linear-gradient(180deg,
-      rgba(70, 0, 20, 0.35) 0%,
-      rgba(75, 0, 25, 0.55) 45%,
-      rgba(35, 0, 18, 0.95) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(70, 0, 20, 0.35) 0%,
+    rgba(75, 0, 25, 0.55) 45%,
+    rgba(35, 0, 18, 0.95) 100%
+  );
 
   z-index: 1;
 }
-
 
 /* =========================================================
    GOLD GLOW
 ========================================================= */
 
 .left-glow {
-
   position: absolute;
 
   border-radius: 50%;
@@ -237,9 +215,7 @@
   z-index: 2;
 }
 
-
 .glow-one {
-
   width: 180px;
   height: 180px;
 
@@ -247,16 +223,12 @@
 
   left: 8%;
 
-  background:
-    rgba(212, 175, 55, 0.17);
+  background: rgba(212, 175, 55, 0.17);
 
-  animation:
-    jewelleryGlowOne 5s ease-in-out infinite alternate;
+  animation: jewelleryGlowOne 5s ease-in-out infinite alternate;
 }
 
-
 .glow-two {
-
   width: 240px;
   height: 240px;
 
@@ -264,20 +236,16 @@
 
   bottom: 5%;
 
-  background:
-    rgba(255, 120, 60, 0.11);
+  background: rgba(255, 120, 60, 0.11);
 
-  animation:
-    jewelleryGlowTwo 6s ease-in-out infinite alternate;
+  animation: jewelleryGlowTwo 6s ease-in-out infinite alternate;
 }
-
 
 /* =========================================================
    BRAND STORY
 ========================================================= */
 
 .brand-story {
-
   position: relative;
 
   z-index: 5;
@@ -287,31 +255,22 @@
   color: #fff;
 }
 
-
 .brand-line {
-
   width: 55px;
 
   height: 2px;
 
   margin-bottom: 20px;
 
-  background:
-
-    linear-gradient(90deg,
-      #d4af37,
-      transparent);
+  background: linear-gradient(90deg, #d4af37, transparent);
 }
 
-
 .brand-small {
-
   display: block;
 
   margin-bottom: 14px;
 
-  color:
-    #d4af37;
+  color: #d4af37;
 
   font-size: 11px;
 
@@ -320,18 +279,12 @@
   letter-spacing: 3px;
 }
 
-
 .brand-story h1 {
-
   margin: 0;
 
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
+  font-family: Georgia, "Times New Roman", serif;
 
-  font-size:
-    clamp(40px, 4vw, 58px);
+  font-size: clamp(40px, 4vw, 58px);
 
   line-height: 1.04;
 
@@ -340,44 +293,33 @@
   letter-spacing: -1px;
 }
 
-
 .brand-story h1 span {
-
   display: block;
 
-  color:
-    #d4af37;
+  color: #d4af37;
 
   font-style: italic;
 }
 
-
 .brand-story p {
-
   max-width: 340px;
 
-  margin:
-    22px 0 0;
+  margin: 22px 0 0;
 
-  color:
-    rgba(255, 255, 255, .72);
+  color: rgba(255, 255, 255, 0.72);
 
   font-size: 13px;
 
   line-height: 1.8;
 }
 
-
 .bottom-line {
-
   margin-top: 30px;
 
   margin-bottom: 18px;
 }
 
-
 .brand-feature {
-
   display: flex;
 
   align-items: center;
@@ -385,9 +327,7 @@
   gap: 12px;
 }
 
-
-.brand-feature>span {
-
+.brand-feature > span {
   width: 38px;
 
   height: 38px;
@@ -400,50 +340,38 @@
 
   border-radius: 50%;
 
-  color:
-    #d4af37;
+  color: #d4af37;
 
-  border:
-    1px solid rgba(212, 175, 55, .45);
+  border: 1px solid rgba(212, 175, 55, 0.45);
 
-  background:
-    rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, 0.06);
 
-  backdrop-filter:
-    blur(8px);
+  backdrop-filter: blur(8px);
 }
 
-
 .brand-feature strong {
-
   display: block;
 
   color: #fff;
 
-  font-family:
-    Georgia,
-    serif;
+  font-family: Georgia, serif;
 
   font-size: 14px;
 
   font-weight: 500;
 }
 
-
 .brand-feature small {
-
   display: block;
 
   margin-top: 3px;
 
-  color:
-    rgba(255, 255, 255, .52);
+  color: rgba(255, 255, 255, 0.52);
 
   font-size: 9px;
 
-  letter-spacing: .8px;
+  letter-spacing: 0.8px;
 }
-
 
 /* =========================================================
    RIGHT PANEL
@@ -462,19 +390,18 @@
 
   justify-content: center;
 
-  padding:
-    clamp(25px, 4vw, 50px) clamp(35px, 6vw, 75px);
+  padding: clamp(25px, 4vw, 50px) clamp(35px, 6vw, 75px);
 
-  background:
-    linear-gradient(145deg,
-      rgba(255, 255, 255, .96),
-      rgba(250, 249, 247, .88));
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(250, 249, 247, 0.88)
+  );
 
   box-sizing: border-box;
 
   overflow-y: auto;
 }
-
 
 /* =========================================================
    LOGIN CONTENT
@@ -487,23 +414,19 @@
 
   position: relative;
 
-  animation:
-    loginContentIn .7s .15s ease both;
+  animation: loginContentIn 0.7s 0.15s ease both;
 }
-
 
 /* =========================================================
    LOGO
 ========================================================= */
 
 .user-icon {
-
   width: 105px;
 
   height: 105px;
 
-  margin:
-    0 auto 20px;
+  margin: 0 auto 20px;
 
   display: flex;
 
@@ -515,70 +438,51 @@
 
   border-radius: 50%;
 
-  background:
-    rgba(255, 255, 255, .8);
+  background: rgba(255, 255, 255, 0.8);
 
-  border:
-    1px solid rgba(212, 175, 55, .35);
+  border: 1px solid rgba(212, 175, 55, 0.35);
 
   box-shadow:
-
-    0 10px 30px rgba(0, 0, 0, .06),
-
-    inset 0 1px 0 rgba(255, 255, 255, .9);
+    0 10px 30px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-
 .user-icon::before {
-
   content: "";
 
   position: absolute;
 
   inset: -7px;
 
-  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.18);
 
-  border:
-    1px solid rgba(212, 175, 55, .18);
-
-  animation:
-    logoRing 3s ease-in-out infinite;
+  animation: logoRing 3s ease-in-out infinite;
 }
 
-
 .user-icon img {
-
   width: 82px;
 
   height: 82px;
 
   object-fit: contain;
-
-  border-radius: 50%;
 }
-
 
 /* =========================================================
    WELCOME
 ========================================================= */
 
 .welcome-section {
-
   text-align: center;
 
   margin-bottom: 27px;
 }
 
-
 .welcome-label {
-
   display: block;
 
   margin-bottom: 8px;
 
-  color:
-    #a88420;
+  color: #a88420;
 
   font-size: 10px;
 
@@ -587,60 +491,45 @@
   letter-spacing: 3px;
 }
 
-
 .welcome-section h2 {
-
   margin: 0;
 
-  color:
-    #4e1119;
+  color: #4e1119;
 
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
+  font-family: Georgia, "Times New Roman", serif;
 
   font-size: 30px;
 
   font-weight: 500;
 
-  letter-spacing: -.4px;
+  letter-spacing: -0.4px;
 }
 
-
 .welcome-section p {
+  margin: 8px auto 0;
 
-  margin:
-    8px auto 0;
-
-  color:
-    #999;
+  color: #999;
 
   font-size: 12px;
 
   line-height: 1.6;
 }
 
-
 /* =========================================================
    ROLE SELECTOR
 ========================================================= */
 
 .role-selection {
-
   display: grid;
 
-  grid-template-columns:
-    1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 
   gap: 12px;
 
   margin-bottom: 28px;
 }
 
-
 .role-btn {
-
   height: 54px;
 
   display: flex;
@@ -651,16 +540,13 @@
 
   gap: 9px;
 
-  border:
-    1px solid #e3d8d3;
+  border: 1px solid #e3d8d3;
 
   border-radius: 14px;
 
-  background:
-    rgba(255, 255, 255, .72);
+  background: rgba(255, 255, 255, 0.72);
 
-  color:
-    #777;
+  color: #777;
 
   font-size: 13px;
 
@@ -668,17 +554,14 @@
 
   cursor: pointer;
 
-  transition:
-    all .3s ease;
+  transition: all 0.3s ease;
 
   position: relative;
 
   overflow: hidden;
 }
 
-
 .role-btn::before {
-
   content: "";
 
   position: absolute;
@@ -691,62 +574,43 @@
 
   height: 100%;
 
-  background:
-    linear-gradient(90deg,
-      transparent,
-      rgba(255, 255, 255, .5),
-      transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
 
   transform: skewX(-20deg);
 
-  transition:
-    left .5s ease;
+  transition: left 0.5s ease;
 }
 
-
 .role-btn:hover::before {
-
   left: 130%;
 }
 
-
 .role-btn:hover {
+  border-color: rgba(100, 1, 1, 0.3);
 
-  border-color:
-    rgba(100, 1, 1, .3);
+  color: var(--red-color);
 
-  color:
-    var(--red-color);
+  transform: translateY(-2px);
 
-  transform:
-    translateY(-2px);
-
-  box-shadow:
-    0 8px 20px rgba(100, 1, 1, .07);
+  box-shadow: 0 8px 20px rgba(100, 1, 1, 0.07);
 }
-
 
 .role-btn.active {
-
   color: #fff;
 
-  border-color:
-    var(--red-color);
+  border-color: var(--red-color);
 
-  background:
+  background: linear-gradient(135deg, #640101, #8b1515);
 
-    linear-gradient(135deg,
-      #640101,
-      #8b1515);
-
-  box-shadow:
-
-    0 8px 22px rgba(100, 1, 1, .20);
+  box-shadow: 0 8px 22px rgba(100, 1, 1, 0.2);
 }
 
-
 .role-icon {
-
   width: 26px;
 
   height: 26px;
@@ -762,37 +626,27 @@
   font-size: 11px;
 }
 
-
 .role-btn:not(.active) .role-icon {
-
-  background:
-    rgba(100, 1, 1, .06);
+  background: rgba(100, 1, 1, 0.06);
 }
-
 
 .role-btn.active .role-icon {
-
-  background:
-    rgba(255, 255, 255, .13);
+  background: rgba(255, 255, 255, 0.13);
 }
-
 
 /* =========================================================
    FORM
 ========================================================= */
 
 form {
-
   margin-top: 0;
 }
-
 
 /* =========================================================
    INPUT BOX
 ========================================================= */
 
 .input-box {
-
   width: 100%;
 
   min-height: 68px;
@@ -805,52 +659,40 @@ form {
 
   margin-bottom: 14px;
 
-  padding:
-    8px 18px;
+  padding: 8px 18px;
 
   box-sizing: border-box;
 
-  border:
-    1px solid #e6e1dd;
+  border: 1px solid #e6e1dd;
 
   border-radius: 14px;
 
-  background:
-    rgba(255, 255, 255, .72);
+  background: rgba(255, 255, 255, 0.72);
 
   transition:
-    border-color .3s ease,
-    box-shadow .3s ease,
-    background .3s ease,
-    transform .3s ease;
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
 }
-
 
 .input-box:focus-within {
+  border-color: rgba(164, 125, 26, 0.55);
 
-  border-color:
-    rgba(164, 125, 26, .55);
-
-  background:
-    rgba(255, 255, 255, .95);
+  background: rgba(255, 255, 255, 0.95);
 
   box-shadow:
+    0 0 0 4px rgba(212, 175, 55, 0.08),
+    0 8px 25px rgba(0, 0, 0, 0.05);
 
-    0 0 0 4px rgba(212, 175, 55, .08),
-
-    0 8px 25px rgba(0, 0, 0, .05);
-
-  transform:
-    translateY(-1px);
+  transform: translateY(-1px);
 }
-
 
 /* =========================================================
    INPUT ICON
 ========================================================= */
 
 .input-icon {
-
   width: 40px;
 
   height: 40px;
@@ -867,47 +709,38 @@ form {
 
   border-radius: 11px;
 
-  background:
-    rgba(100, 1, 1, .055);
+  background: rgba(100, 1, 1, 0.055);
 
-  color:
-    var(--red-color);
+  color: var(--red-color);
 
   font-size: 13px;
 }
-
 
 /* =========================================================
    INPUT CONTENT
 ========================================================= */
 
 .input-content {
-
   flex: 1;
 
   min-width: 0;
 }
 
-
 .input-content label {
-
   display: block;
 
   margin-bottom: 3px;
 
-  color:
-    #8c8581;
+  color: #8c8581;
 
   font-size: 10px;
 
   font-weight: 700;
 
-  letter-spacing: .5px;
+  letter-spacing: 0.5px;
 }
 
-
 .input-content input {
-
   width: 100%;
 
   padding: 0;
@@ -918,30 +751,24 @@ form {
 
   background: transparent;
 
-  color:
-    #333;
+  color: #333;
 
   font-size: 14px;
 
   font-weight: 500;
 }
 
-
 .input-content input::placeholder {
-
-  color:
-    #c0bbb8;
+  color: #c0bbb8;
 
   font-weight: 400;
 }
-
 
 /* =========================================================
    PASSWORD EYE
 ========================================================= */
 
 .password-eye {
-
   width: 36px;
 
   height: 36px;
@@ -958,76 +785,58 @@ form {
 
   background: transparent;
 
-  color:
-    #aaa;
+  color: #aaa;
 
   cursor: pointer;
 
   border-radius: 9px;
 
-  transition:
-    all .25s ease;
+  transition: all 0.25s ease;
 }
-
 
 .password-eye:hover {
+  color: var(--red-color);
 
-  color:
-    var(--red-color);
-
-  background:
-    rgba(100, 1, 1, .06);
+  background: rgba(100, 1, 1, 0.06);
 }
-
 
 /* =========================================================
    OPTIONS
 ========================================================= */
 
 .auth-options {
-
   display: flex;
 
   justify-content: flex-end;
 
-  margin:
-    5px 2px 20px;
+  margin: 5px 2px 20px;
 }
 
-
 .forgot {
-
   padding: 0;
 
   border: none;
 
   background: transparent;
 
-  color:
-    #8b7e78;
+  color: #8b7e78;
 
   font-size: 11px;
 
   cursor: pointer;
 
-  transition:
-    color .25s ease;
+  transition: color 0.25s ease;
 }
-
 
 .forgot:hover {
-
-  color:
-    var(--red-color);
+  color: var(--red-color);
 }
-
 
 /* =========================================================
    LOGIN BUTTON
 ========================================================= */
 
 .login-btn {
-
   width: 100%;
 
   height: 56px;
@@ -1048,12 +857,7 @@ form {
 
   border-radius: 15px;
 
-  background:
-
-    linear-gradient(110deg,
-      #5a0000,
-      #780707,
-      #640101);
+  background: linear-gradient(110deg, #5a0000, #780707, #640101);
 
   color: #fff;
 
@@ -1065,21 +869,17 @@ form {
 
   cursor: pointer;
 
-  box-shadow:
-
-    0 12px 25px rgba(100, 1, 1, .22);
+  box-shadow: 0 12px 25px rgba(100, 1, 1, 0.22);
 
   transition:
-    transform .3s ease,
-    box-shadow .3s ease,
-    opacity .3s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
 }
-
 
 /* Gold shine */
 
 .login-btn::before {
-
   content: "";
 
   position: absolute;
@@ -1092,62 +892,45 @@ form {
 
   height: 100%;
 
-  background:
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
 
-    linear-gradient(90deg,
-      transparent,
-      rgba(255, 255, 255, .22),
-      transparent);
+  transform: skewX(-20deg);
 
-  transform:
-    skewX(-20deg);
-
-  transition:
-    left .6s ease;
+  transition: left 0.6s ease;
 }
 
-
 .login-btn:hover:not(:disabled)::before {
-
   left: 140%;
 }
 
-
 .login-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
 
-  transform:
-    translateY(-3px);
-
-  box-shadow:
-
-    0 17px 32px rgba(100, 1, 1, .28);
+  box-shadow: 0 17px 32px rgba(100, 1, 1, 0.28);
 }
-
 
 .login-btn:active:not(:disabled) {
-
-  transform:
-    translateY(-1px);
+  transform: translateY(-1px);
 }
 
-
 .login-btn:disabled {
-
-  opacity: .72;
+  opacity: 0.72;
 
   cursor: not-allowed;
 
-  box-shadow:
-    0 8px 18px rgba(100, 1, 1, .13);
+  box-shadow: 0 8px 18px rgba(100, 1, 1, 0.13);
 }
-
 
 /* =========================================================
    SECURITY FOOTER
 ========================================================= */
 
 .security-footer {
-
   display: flex;
 
   align-items: center;
@@ -1158,16 +941,12 @@ form {
 
   padding-top: 17px;
 
-  border-top:
-    1px solid #eeeae7;
+  border-top: 1px solid #eeeae7;
 
-  color:
-    #aaa;
+  color: #aaa;
 }
 
-
 .security-icon {
-
   width: 30px;
 
   height: 30px;
@@ -1182,29 +961,22 @@ form {
 
   border-radius: 9px;
 
-  background:
-    rgba(100, 1, 1, .055);
+  background: rgba(100, 1, 1, 0.055);
 
-  color:
-    var(--red-color);
+  color: var(--red-color);
 
   font-size: 11px;
 }
 
-
 .security-footer strong {
-
   display: block;
 
-  color:
-    #68615e;
+  color: #68615e;
 
   font-size: 10px;
 }
 
-
 .security-footer span {
-
   display: block;
 
   margin-top: 2px;
@@ -1212,9 +984,7 @@ form {
   font-size: 9px;
 }
 
-
 .footer-dot {
-
   width: 4px;
 
   height: 4px;
@@ -1223,15 +993,11 @@ form {
 
   border-radius: 50%;
 
-  background:
-    #d4af37;
+  background: #d4af37;
 }
 
-
 .system-name {
-
-  color:
-    #a88420 !important;
+  color: #a88420 !important;
 
   font-size: 9px !important;
 
@@ -1240,178 +1006,115 @@ form {
   letter-spacing: 1px;
 }
 
-
 /* =========================================================
    ANIMATIONS
 ========================================================= */
 
 @keyframes cardEntrance {
-
   0% {
-
     opacity: 0;
 
-    transform:
-      translateY(25px) scale(.97);
-
+    transform: translateY(25px) scale(0.97);
   }
 
   100% {
-
     opacity: 1;
 
-    transform:
-      translateY(0) scale(1);
-
+    transform: translateY(0) scale(1);
   }
-
 }
-
 
 @keyframes loginContentIn {
-
   0% {
-
     opacity: 0;
 
-    transform:
-      translateX(20px);
-
+    transform: translateX(20px);
   }
 
   100% {
-
     opacity: 1;
 
-    transform:
-      translateX(0);
-
+    transform: translateX(0);
   }
-
 }
 
-
 @keyframes cardGlassShine {
-
   0% {
-
     left: -80%;
 
     opacity: 0;
-
   }
 
   12% {
-
-    opacity: .7;
-
+    opacity: 0.7;
   }
 
   35% {
-
     left: 130%;
 
-    opacity: .25;
-
+    opacity: 0.25;
   }
 
   45% {
-
     left: 150%;
 
     opacity: 0;
-
   }
 
   100% {
-
     left: 150%;
 
     opacity: 0;
-
   }
-
 }
 
-
 @keyframes logoRing {
-
   0%,
   100% {
+    transform: scale(1);
 
-    transform:
-      scale(1);
-
-    opacity: .5;
-
+    opacity: 0.5;
   }
 
   50% {
-
-    transform:
-      scale(1.04);
+    transform: scale(1.04);
 
     opacity: 1;
-
   }
-
 }
-
 
 @keyframes jewelleryGlowOne {
-
   from {
-
-    transform:
-      translate(0, 0) scale(.9);
-
+    transform: translate(0, 0) scale(0.9);
   }
 
   to {
-
-    transform:
-      translate(35px, 25px) scale(1.15);
-
+    transform: translate(35px, 25px) scale(1.15);
   }
-
 }
-
 
 @keyframes jewelleryGlowTwo {
-
   from {
-
-    transform:
-      translate(0, 0) scale(.9);
-
+    transform: translate(0, 0) scale(0.9);
   }
 
   to {
-
-    transform:
-      translate(-30px, -25px) scale(1.15);
-
+    transform: translate(-30px, -25px) scale(1.15);
   }
-
 }
-
 
 /* =========================================================
    TABLET
 ========================================================= */
 
 @media (max-width: 1000px) {
-
   .auth-card {
-
     width: 94vw;
 
     min-height: 620px;
   }
 
-
   .left-panel {
-
     width: 42%;
 
     min-height: 620px;
@@ -1419,34 +1122,25 @@ form {
     padding: 40px;
   }
 
-
   .right-panel {
-
     width: 58%;
 
     min-height: 620px;
 
-    padding:
-      40px 50px;
+    padding: 40px 50px;
   }
-
 
   .brand-story h1 {
-
     font-size: 42px;
   }
-
 }
-
 
 /* =========================================================
    MOBILE
 ========================================================= */
 
 @media (max-width: 768px) {
-
   .container-one {
-
     min-height: 100vh;
 
     padding: 20px;
@@ -1454,9 +1148,7 @@ form {
     align-items: center;
   }
 
-
   .auth-card {
-
     width: 100%;
 
     min-height: auto;
@@ -1466,108 +1158,77 @@ form {
     display: block;
   }
 
-
   /* Hide jewellery image */
 
   .left-panel {
-
     display: none;
   }
 
-
   .right-panel {
-
     width: 100%;
 
     min-height: auto;
 
-    padding:
-      42px 25px 30px;
+    padding: 42px 25px 30px;
   }
 
-
   .login-content {
-
     max-width: 450px;
   }
 
-
   .user-icon {
-
     width: 88px;
 
     height: 88px;
   }
 
-
   .user-icon img {
-
     width: 68px;
 
     height: 68px;
   }
 
-
   .welcome-section h2 {
-
     font-size: 26px;
   }
-
 }
-
 
 /* =========================================================
    SMALL MOBILE
 ========================================================= */
 
 @media (max-width: 480px) {
-
   .container-one {
-
     padding: 12px;
   }
 
-
   .auth-card {
-
     border-radius: 20px;
   }
 
-
   .right-panel {
-
-    padding:
-      32px 18px 22px;
+    padding: 32px 18px 22px;
   }
 
-
   .role-selection {
-
     gap: 8px;
 
     margin-bottom: 22px;
   }
 
-
   .role-btn {
-
     height: 50px;
 
     font-size: 12px;
   }
 
-
   .input-box {
-
     min-height: 62px;
 
-    padding:
-      7px 13px;
+    padding: 7px 13px;
   }
 
-
   .input-icon {
-
     width: 36px;
 
     height: 36px;
@@ -1575,36 +1236,27 @@ form {
     margin-right: 9px;
   }
 
-
   .login-btn {
-
     height: 53px;
   }
 
-
   .security-footer {
-
     margin-top: 20px;
   }
-
 }
-
 
 /* =========================================================
    REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .auth-card,
   .login-content,
   .auth-card::after,
   .left-glow,
   .user-icon::before {
-
     animation: none !important;
   }
-
 }
 
 /* =========================================================
@@ -1612,7 +1264,6 @@ form {
 ========================================================= */
 
 @media (max-height: 800px) and (min-width: 769px) {
-
   .container-one {
     padding: 12px;
   }
@@ -1624,8 +1275,7 @@ form {
   }
 
   .right-panel {
-    padding:
-      20px 50px;
+    padding: 20px 50px;
   }
 
   .user-icon {
@@ -1686,11 +1336,9 @@ form {
   .brand-story p {
     margin-top: 15px;
   }
-
 }
 
 @media (max-height: 700px) and (min-width: 769px) {
-
   .container-one {
     padding: 8px;
   }
@@ -1702,8 +1350,7 @@ form {
   }
 
   .right-panel {
-    padding:
-      15px 40px;
+    padding: 15px 40px;
   }
 
   .user-icon {
@@ -1775,5 +1422,4 @@ form {
     margin-top: 10px;
     padding-top: 8px;
   }
-
 }
