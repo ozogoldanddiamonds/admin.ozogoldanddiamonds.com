@@ -24,9 +24,9 @@ export class UserSchemaComponent implements OnInit, AfterViewInit {
 
     'schemeAmount',
 
-    'nextDueDate',
+    // 'nextDueDate',
 
-    'maturityDate',
+    // 'maturityDate',
 
     'status',
 

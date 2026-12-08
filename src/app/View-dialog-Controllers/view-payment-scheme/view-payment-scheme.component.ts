@@ -5,10 +5,9 @@ import { SchemePaymentService } from 'src/app/Services/scheme-payment.service';
 @Component({
   selector: 'app-view-payment-scheme',
   templateUrl: './view-payment-scheme.component.html',
-  styleUrls: ['./view-payment-scheme.component.css']
+  styleUrls: ['./view-payment-scheme.component.css'],
 })
 export class ViewPaymentSchemeComponent implements OnInit {
-
   payment: any;
   loading = true;
   errorMessage = '';
@@ -16,8 +15,8 @@ export class ViewPaymentSchemeComponent implements OnInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
     private dialogRef: MatDialogRef<ViewPaymentSchemeComponent>,
-    private paymentService: SchemePaymentService
-  ) { }
+    private paymentService: SchemePaymentService,
+  ) {}
 
   ngOnInit(): void {
     this.loadPaymentDetails();
@@ -36,18 +35,22 @@ export class ViewPaymentSchemeComponent implements OnInit {
       next: (res: any) => {
         this.loading = false;
 
-        if (res?.success) {
+        if (res?.success && res?.data) {
           this.payment = res.data;
+          this.errorMessage = '';
         } else {
+          this.payment = null;
           this.errorMessage = res?.message || 'Failed to load payment details';
         }
       },
       error: (err) => {
         this.loading = false;
+        this.payment = null;
         this.errorMessage =
           err?.error?.message || 'Failed to load payment details';
+
         console.error('Payment details error:', err);
-      }
+      },
     });
   }
 

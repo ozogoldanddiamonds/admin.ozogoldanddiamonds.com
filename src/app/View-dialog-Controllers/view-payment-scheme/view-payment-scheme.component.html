@@ -6,237 +6,620 @@
       </div>
       <div class="title-text">
         <span>Payment Details</span>
+        <small>Scheme installment transaction information</small>
       </div>
     </div>
 
-    <button mat-flat-button mat-dialog-close class="btn-close" type="button" aria-label="Close">
+    <button
+      mat-flat-button
+      mat-dialog-close
+      class="btn-close"
+      type="button"
+      aria-label="Close"
+    >
       <i class="fas fa-times"></i>
     </button>
   </div>
 </h2>
 
 <div mat-dialog-content class="dialog-content">
-
-  <!-- ================= User Details ================= -->
-  <div class="royal-card user-section">
-    <div class="card-banner">
-      <div class="banner-icon">
-        <i class="fas fa-user"></i>
-      </div>
-      <h3>User Information</h3>
-    </div>
-    <div class="royal-grid">
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-user-tag"></i>
-          <span>Name</span>
-        </div>
-        <div class="item-value">{{ payment?.user?.name | titlecase}}</div>
-      </div>
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-envelope"></i>
-          <span>Email</span>
-        </div>
-        <div class="item-value">{{ payment?.user?.email }}</div>
-      </div>
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-phone"></i>
-          <span>Phone</span>
-        </div>
-        <div class="item-value">{{ payment?.user?.phone }}</div>
-      </div>
-    </div>
+  <!-- LOADING -->
+  <div class="loading-state" *ngIf="loading">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Loading payment details...</p>
   </div>
 
-  <!-- ================= Subscription ================= -->
-  <div class="royal-card subscription-section">
-    <div class="card-banner">
-      <div class="banner-icon">
-        <i class="fas fa-file-invoice"></i>
-      </div>
-      <h3>Subscription Details</h3>
-    </div>
-    <div class="royal-grid">
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-list"></i>
-          <span>Scheme Name</span>
+  <!-- ERROR -->
+  <div class="error-state" *ngIf="!loading && errorMessage">
+    <i class="fas fa-exclamation-circle"></i>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <ng-container *ngIf="!loading && payment">
+    <!-- PAYMENT SUMMARY -->
+    <div class="royal-card payment-summary">
+      <div class="summary-left">
+        <div class="summary-icon">
+          <i class="fas fa-check-circle"></i>
         </div>
-        <div class="item-value">{{ payment?.subscription?.schemeName | titlecase}}</div>
-      </div>
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-rupee-sign"></i>
-          <span>Monthly Amount</span>
-        </div>
-        <div class="item-value amount">₹ {{ payment?.subscription?.monthlyAmount | number:'1.2-2' }}</div>
-      </div>
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-info-circle"></i>
-          <span>Status</span>
-        </div>
-        <div class="item-value">
-          <span class="status-tag" [ngClass]="payment?.subscription?.status?.toLowerCase()">
-            {{ payment?.subscription?.status }}
+        <div>
+          <span class="summary-label">Payment Amount</span>
+          <h2>₹ {{ payment?.amount | number: "1.2-2" }}</h2>
+          <span class="summary-date">
+            {{ payment?.paymentDate | date: "dd MMM yyyy, hh:mm a" }}
           </span>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- ================= Payment ================= -->
-  <div class="royal-card payment-section">
-    <div class="card-banner">
-      <div class="banner-icon">
-        <i class="fas fa-rupee-sign"></i>
-      </div>
-      <h3>Payment Information</h3>
-    </div>
-
-    <div class="royal-grid">
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-calendar"></i>
-          <span>Month No</span>
-        </div>
-        <div class="item-value">{{ payment?.monthNo }}</div>
-      </div>
-
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-coins"></i>
-          <span>Amount</span>
-        </div>
-        <div class="item-value amount">₹ {{ payment?.amount | number:'1.2-2' }}</div>
-      </div>
-
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-hourglass-half"></i>
-          <span>Due Date</span>
-        </div>
-        <div class="item-value">{{ payment?.dueDate | date:'dd MMM yyyy' }}</div>
-      </div>
-
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-check-circle"></i>
-          <span>Payment Date</span>
-        </div>
-        <div class="item-value">{{ payment?.paymentDate | date:'dd MMM yyyy' }}</div>
-      </div>
-
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-wallet"></i>
-          <span>Payment Mode</span>
-        </div>
-        <div class="item-value">{{ payment?.paymentMode }}</div>
-      </div>
-
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-building"></i>
-          <span>Gateway</span>
-        </div>
-        <div class="item-value">{{ payment?.gateway }}</div>
-      </div>
-    </div>
-
-    <div class="ids-row">
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-hashtag"></i>
-          <span>Transaction Id</span>
-        </div>
-        <div class="item-value code">{{ payment?.transactionId || '--' }}</div>
-      </div>
-
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-barcode"></i>
-          <span>Gateway Order Id</span>
-        </div>
-        <div class="item-value code">{{ payment?.gatewayOrderId || '--' }}</div>
-      </div>
-
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-receipt"></i>
-          <span>Gateway Payment Id</span>
-        </div>
-        <div class="item-value code">{{ payment?.gatewayPaymentId || '--' }}</div>
-      </div>
-
-      <!-- <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-file-invoice"></i>
-          <span>Receipt No</span>
-        </div>
-        <div class="item-value code">{{ payment?.receiptNo || '--' }}</div>
-      </div> -->
-    </div>
-  </div>
-
-  <!-- ================= Status ================= -->
-  <div class="royal-card status-section">
-    <div class="card-banner">
-      <div class="banner-icon">
-        <i class="fas fa-shield-alt"></i>
-      </div>
-      <h3>Payment Status</h3>
-    </div>
-    <div class="status-wrapper">
-      <span class="payment-status" [ngClass]="{
-              'paid': payment?.status === 'PAID',
-              'pending': payment?.status === 'PENDING',
-              'failed': payment?.status === 'FAILED'
-            }">
+      <span
+        class="payment-status"
+        [ngClass]="{
+          paid: payment?.status === 'PAID',
+          pending: payment?.status === 'PENDING',
+          failed: payment?.status === 'FAILED',
+        }"
+      >
         <i class="fas fa-circle"></i>
-        <span>{{ payment?.status }}</span>
+        {{ payment?.status || "--" }}
       </span>
     </div>
-  </div>
 
-  <!-- ================= Remarks ================= -->
-  <div class="royal-card remarks-section" *ngIf="payment?.remarks">
-    <div class="card-banner">
-      <div class="banner-icon">
-        <i class="fas fa-comment-dots"></i>
+    <!-- USER INFORMATION -->
+    <div class="royal-card user-section">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-user"></i>
+        </div>
+        <h3>User Information</h3>
       </div>
-      <h3>Remarks</h3>
-    </div>
-    <div class="remarks-box">
-      <p>{{ payment?.remarks }}</p>
-    </div>
-  </div>
 
-  <!-- ================= Audit ================= -->
-  <div class="royal-card audit-section">
-    <div class="card-banner">
-      <div class="banner-icon">
-        <i class="fas fa-history"></i>
-      </div>
-      <h3>Audit Information</h3>
-    </div>
-    <div class="royal-grid">
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-plus-square"></i>
-          <span>Created</span>
+      <div class="royal-grid">
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-user-tag"></i>
+            <span>Customer Name</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.user?.name ? (payment.user.name | titlecase) : "--" }}
+          </div>
         </div>
-        <div class="item-value datetime">{{ payment?.createdAt | date:'dd MMM yyyy, hh:mm a' }}</div>
-      </div>
-      <div class="royal-item">
-        <div class="item-label">
-          <i class="fas fa-edit"></i>
-          <span>Updated</span>
+
+        <div class="royal-item" *ngIf="payment?.user?.email">
+          <div class="item-label">
+            <i class="fas fa-envelope"></i>
+            <span>Email</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.user?.email || "--" }}
+          </div>
         </div>
-        <div class="item-value datetime">{{ payment?.updatedAt | date:'dd MMM yyyy, hh:mm a' }}</div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-phone"></i>
+            <span>Phone Number</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.user?.phone || "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item" *ngIf="payment?.user?.city">
+          <div class="item-label">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Location</span>
+          </div>
+          <div class="item-value">
+            {{
+              payment?.user?.city
+                ? payment.user.city + ", " + (payment.user.state || "")
+                : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item" *ngIf="payment?.user?.addressLine1">
+          <div class="item-label">
+            <i class="fas fa-map"></i>
+            <span>Address</span>
+          </div>
+          <div class="item-value">
+            {{
+              payment?.user?.addressLine1
+                ? payment.user.addressLine1 +
+                  (payment?.user?.addressLine2
+                    ? ", " + payment.user.addressLine2
+                    : "")
+                : payment?.user?.addressLine2 || "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item" *ngIf="payment?.user?.pincode">
+          <div class="item-label">
+            <i class="fas fa-mail-bulk"></i>
+            <span>Pincode</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.user?.pincode || "--" }}
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+
+    <!-- SUBSCRIPTION DETAILS -->
+    <div class="royal-card subscription-section">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-file-invoice"></i>
+        </div>
+        <h3>Subscription Details</h3>
+      </div>
+
+      <div class="royal-grid">
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-list"></i>
+            <span>Scheme Name</span>
+          </div>
+          <div class="item-value">
+            {{
+              payment?.subscription?.schemeName
+                ? (payment.subscription.schemeName | titlecase)
+                : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-rupee-sign"></i>
+            <span>Total Scheme Amount</span>
+          </div>
+          <div class="item-value amount">
+            ₹ {{ payment?.subscription?.schemeAmount | number: "1.2-2" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Duration</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.subscription?.durationMonths ?? "--" }}
+            {{
+              payment?.subscription?.durationMonths === 1 ? "Month" : "Months"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-coins"></i>
+            <span>Monthly Installment</span>
+          </div>
+          <div class="item-value amount">
+            ₹
+            {{
+              payment?.subscription?.monthlyAmount != null
+                ? (payment.subscription.monthlyAmount | number: "1.2-2")
+                : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-user-check"></i>
+            <span>Customer Installments</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.subscription?.userPayMonths ?? "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-building"></i>
+            <span>Company Contribution Months</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.subscription?.companyPayMonths ?? "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-info-circle"></i>
+            <span>Subscription Status</span>
+          </div>
+          <div class="item-value">
+            <span
+              class="status-tag"
+              [ngClass]="payment?.subscription?.status?.toLowerCase()"
+            >
+              {{ payment?.subscription?.status || "--" }}
+            </span>
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-hashtag"></i>
+            <span>Subscription ID</span>
+          </div>
+          <div class="item-value code">
+            {{ payment?.subscription?._id || "--" }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTALLMENT PROGRESS -->
+    <div class="royal-card installment-section">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Installment Progress</h3>
+      </div>
+
+      <div class="royal-grid">
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-list-ol"></i>
+            <span>Total Installments</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.subscription?.totalInstallments ?? "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-check-circle"></i>
+            <span>Paid Installments</span>
+          </div>
+          <div class="item-value success-text">
+            {{ payment?.subscription?.paidInstallments ?? "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-hourglass-half"></i>
+            <span>Remaining Installments</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.subscription?.remainingInstallments ?? "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-wallet"></i>
+            <span>Total Paid Amount</span>
+          </div>
+          <div class="item-value amount">
+            ₹ {{ payment?.subscription?.totalPaidAmount | number: "1.2-2" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-gift"></i>
+            <span>Company Contribution</span>
+          </div>
+          <div class="item-value amount">
+            ₹ {{ payment?.subscription?.companyContribution | number: "1.2-2" }}
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="progress-info"
+        *ngIf="payment?.subscription?.totalInstallments"
+      >
+        <div class="progress-heading">
+          <span>Installment Completion</span>
+          <strong>
+            {{
+              (payment.subscription.paidInstallments /
+                payment.subscription.totalInstallments) *
+                100 | number: "1.0-0"
+            }}%
+          </strong>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            [style.width.%]="
+              (payment.subscription.paidInstallments /
+                payment.subscription.totalInstallments) *
+              100
+            "
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEME DATES -->
+    <div class="royal-card dates-section">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <h3>Scheme Dates</h3>
+      </div>
+
+      <div class="royal-grid">
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-play-circle"></i>
+            <span>Scheme Start Date</span>
+          </div>
+          <div class="item-value">
+            {{
+              payment?.subscription?.startDate
+                ? (payment.subscription.startDate | date: "dd MMM yyyy")
+                : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-calendar-check"></i>
+            <span>Next Due Date</span>
+          </div>
+          <div class="item-value">
+            {{
+              payment?.subscription?.nextDueDate
+                ? (payment.subscription.nextDueDate | date: "dd MMM yyyy")
+                : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-flag-checkered"></i>
+            <span>Maturity Date</span>
+          </div>
+          <div class="item-value maturity-date">
+            {{
+              payment?.subscription?.maturityDate
+                ? (payment.subscription.maturityDate | date: "dd MMM yyyy")
+                : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-calendar-plus"></i>
+            <span>Enrolled On</span>
+          </div>
+          <div class="item-value">
+            {{
+              payment?.subscription?.createdAt
+                ? (payment.subscription.createdAt
+                  | date: "dd MMM yyyy, hh:mm a")
+                : "--"
+            }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT INFORMATION -->
+    <div class="royal-card payment-section">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-rupee-sign"></i>
+        </div>
+        <h3>Payment Information</h3>
+      </div>
+
+      <div class="royal-grid">
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-calendar"></i>
+            <span>Installment Number</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.monthNo ?? "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-coins"></i>
+            <span>Paid Amount</span>
+          </div>
+          <div class="item-value amount">
+            ₹ {{ payment?.amount | number: "1.2-2" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-calendar-check"></i>
+            <span>Payment Date</span>
+          </div>
+          <div class="item-value">
+            {{
+              payment?.paymentDate
+                ? (payment.paymentDate | date: "dd MMM yyyy, hh:mm a")
+                : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-calendar-day"></i>
+            <span>Due Date</span>
+          </div>
+          <div class="item-value">
+            {{
+              payment?.dueDate ? (payment.dueDate | date: "dd MMM yyyy") : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-wallet"></i>
+            <span>Payment Mode</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.paymentMode || "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-building"></i>
+            <span>Payment Gateway</span>
+          </div>
+          <div class="item-value">
+            {{ payment?.gateway || "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-receipt"></i>
+            <span>Receipt Number</span>
+          </div>
+          <div class="item-value code">
+            {{ payment?.receiptNo || "--" }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSACTION IDS -->
+    <div class="royal-card transaction-section">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-barcode"></i>
+        </div>
+        <h3>Transaction Details</h3>
+      </div>
+
+      <div class="ids-row">
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-hashtag"></i>
+            <span>Transaction ID</span>
+          </div>
+          <div class="item-value code">
+            {{ payment?.transactionId || "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Gateway Order ID</span>
+          </div>
+          <div class="item-value code">
+            {{ payment?.gatewayOrderId || "--" }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-credit-card"></i>
+            <span>Gateway Payment ID</span>
+          </div>
+          <div class="item-value code">
+            {{ payment?.gatewayPaymentId || "--" }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT STATUS -->
+    <div class="royal-card status-section">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Payment Status</h3>
+      </div>
+
+      <div class="status-wrapper">
+        <span
+          class="payment-status"
+          [ngClass]="{
+            paid: payment?.status === 'PAID',
+            pending: payment?.status === 'PENDING',
+            failed: payment?.status === 'FAILED',
+          }"
+        >
+          <i class="fas fa-circle"></i>
+          <span>{{ payment?.status || "--" }}</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- REMARKS -->
+    <div class="royal-card remarks-section" *ngIf="payment?.remarks">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-comment-dots"></i>
+        </div>
+        <h3>Remarks</h3>
+      </div>
+
+      <div class="remarks-box">
+        <p>{{ payment?.remarks }}</p>
+      </div>
+    </div>
+
+    <!-- AUDIT INFORMATION -->
+    <div class="royal-card audit-section">
+      <div class="card-banner">
+        <div class="banner-icon">
+          <i class="fas fa-history"></i>
+        </div>
+        <h3>Audit Information</h3>
+      </div>
+
+      <div class="royal-grid">
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-plus-square"></i>
+            <span>Payment Created</span>
+          </div>
+          <div class="item-value datetime">
+            {{
+              payment?.createdAt
+                ? (payment.createdAt | date: "dd MMM yyyy, hh:mm a")
+                : "--"
+            }}
+          </div>
+        </div>
+
+        <div class="royal-item">
+          <div class="item-label">
+            <i class="fas fa-edit"></i>
+            <span>Payment Updated</span>
+          </div>
+          <div class="item-value datetime">
+            {{
+              payment?.updatedAt
+                ? (payment.updatedAt | date: "dd MMM yyyy, hh:mm a")
+                : "--"
+            }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
 </div>
